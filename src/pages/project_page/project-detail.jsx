@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { FiArrowLeft, FiExternalLink, FiCheckCircle, FiAlertCircle, FiImage, FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { FiArrowLeft, FiExternalLink, FiCheckCircle, FiAlertCircle, FiImage, FiX, FiChevronLeft, FiChevronRight, FiChevronDown } from 'react-icons/fi';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
 import SmartImage from '../../components/SmartImage.jsx';
 import leetxenderProject from '../../assets/images/leetxender/project.json';
@@ -38,12 +38,16 @@ export default function ProjectDetail() {
   const project = projectData[id];
   const [activeImage, setActiveImage] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [showAllContributions, setShowAllContributions] = useState(false);
+  const [showAllIssues, setShowAllIssues] = useState(false);
   const thumbnailCarouselRef = useRef(null);
 
   const closeGallery = () => setIsGalleryOpen(false);
 
   useEffect(() => {
     setActiveImage(0);
+    setShowAllContributions(false);
+    setShowAllIssues(false);
   }, [id]);
 
   useEffect(() => {
@@ -368,8 +372,11 @@ export default function ProjectDetail() {
           <h2 className="mt-2 font-headline text-2xl font-bold text-on-surface">
             Key Contributions
           </h2>
-          <div className="mt-6 space-y-4">
-            {project.contributions.map((contribution, idx) => (
+          <div id="project-contributions" className="mt-6 space-y-4">
+            {(showAllContributions
+              ? project.contributions
+              : project.contributions.slice(0, 3)
+            ).map((contribution, idx) => (
               <div
                 key={idx}
                 className="flex gap-4 p-5 rounded-2xl bg-surface-container-low border border-outline-variant hover:border-outline transition-all shadow-sm"
@@ -379,6 +386,21 @@ export default function ProjectDetail() {
               </div>
             ))}
           </div>
+          {project.contributions.length > 3 && (
+            <button
+              type="button"
+              onClick={() => setShowAllContributions((showAll) => !showAll)}
+              aria-expanded={showAllContributions}
+              aria-controls="project-contributions"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-4 py-2 font-code text-sm text-primary-container transition hover:border-primary-container/60 hover:bg-primary-container/10"
+            >
+              {showAllContributions ? 'Show less' : 'Read more'}
+              <FiChevronDown
+                size={16}
+                className={`transition-transform ${showAllContributions ? 'rotate-180' : ''}`}
+              />
+            </button>
+          )}
         </AnimatedSection>
 
         {/* Issues Resolved Section */}
@@ -389,8 +411,11 @@ export default function ProjectDetail() {
           <h2 className="mt-2 font-headline text-2xl font-bold text-on-surface">
             Issues Resolved & Engineering Decisions
           </h2>
-          <div className="mt-6 space-y-6">
-            {project.issuesResolved.map((item, idx) => (
+          <div id="project-issues-resolved" className="mt-6 space-y-6">
+            {(showAllIssues
+              ? project.issuesResolved
+              : project.issuesResolved.slice(0, 3)
+            ).map((item, idx) => (
               <div
                 key={idx}
                 className="rounded-2xl bg-surface-container-low border border-outline-variant overflow-hidden shadow-sm"
@@ -420,6 +445,21 @@ export default function ProjectDetail() {
               </div>
             ))}
           </div>
+          {project.issuesResolved.length > 3 && (
+            <button
+              type="button"
+              onClick={() => setShowAllIssues((showAll) => !showAll)}
+              aria-expanded={showAllIssues}
+              aria-controls="project-issues-resolved"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-4 py-2 font-code text-sm text-primary-container transition hover:border-primary-container/60 hover:bg-primary-container/10"
+            >
+              {showAllIssues ? 'Show less' : 'Read more'}
+              <FiChevronDown
+                size={16}
+                className={`transition-transform ${showAllIssues ? 'rotate-180' : ''}`}
+              />
+            </button>
+          )}
         </AnimatedSection>
 
         {/* Bottom CTA */}
