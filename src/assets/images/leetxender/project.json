@@ -1,0 +1,46 @@
+{
+  "id": "1",
+  "title": "LeetXender Platform",
+  "image": "leetxender/leetxender.webp",
+  "gallery": [
+    "leetxender/leetxender.webp",
+    "leetxender/leetxender-login.webp",
+    "leetxender/leetxender-register.webp"
+  ],
+  "link": "https://leetxender.com",
+  "highlight": "Platform modernization & UX redesign",
+  "tech": ["Python", "Django", "JavaScript", "AJAX", "Tailwind CSS", "Bootstrap", "Chart.js", "CSV"],
+  "overview": "LeetXender is a customer operations platform built on Django, supporting support dashboards, ticketing, chat experiences, analytics, CRM, and internal operations. I spearheaded the modernization of the entire platform, improving usability, mobile accessibility, and cross-team efficiency.",
+  "roles": [
+    "Frontend Developer — Redesigned UI/UX for support dashboards, ticketing, and chat interfaces with responsive Tailwind CSS and Bootstrap patterns",
+    "Full-Stack Engineer — Architected AJAX-driven CRUD, search, sorting, and caching workflows for contacts, automation rules, and campaign management",
+    "Systems Optimizer — Optimized email/SMS communication systems with improved inbox filtering, compose validation, and campaign activity reporting",
+    "Security Engineer — Designed and shipped secure account management flows including password change, account deletion, and profile form validation"
+  ],
+  "contributions": [
+    "Spearheaded the modernization of the Django-based customer operations platform by redesigning support dashboards, ticketing flows, chat experiences, and analytics views with responsive Tailwind CSS and Bootstrap patterns, improving usability, mobile accessibility, and cross-team efficiency across support, CRM, and internal operations",
+    "Architected AJAX-driven CRUD, search, sorting, and caching workflows for contacts, automation rules, and campaign management, reducing manual admin work, accelerating data access, and improving operational throughput across high-volume customer communication workflows",
+    "Optimized communication and engagement systems by improving inbox filtering, compose validation, reply/forward handling, and campaign activity reporting across email and SMS channels, increasing data accuracy, reducing user friction, and improving visibility into outbound performance",
+    "Designed and shipped secure account management enhancements, including password change, account deletion, and profile form validation flows, strengthening self-service user controls, reducing support overhead, and improving trust and compliance in authentication workflows",
+    "Built analytics-rich, mobile-first dashboards and global search capabilities using Python, Django, JavaScript, AJAX, Chart.js, and responsive frontend tooling, enabling faster decision-making, better operational insight discovery, and a more scalable user experience for business teams",
+    "Integrated CSV import and data processing workflows for bulk contact and campaign operations"
+  ],
+  "issuesResolved": [
+    {
+      "issue": "Slow page loads on the support dashboard due to unoptimized database queries and full-page reloads",
+      "resolution": "Implemented AJAX partial page updates and added database query caching with Django's select_related/prefetch_related, reducing load times from ~4s to under 1s"
+    },
+    {
+      "issue": "Ticket classification was entirely manual, causing delays in routing urgent requests",
+      "resolution": "Built a tag-based auto-routing system that parses incoming ticket content and assigns priority labels, cutting manual triage time by ~50%"
+    },
+    {
+      "issue": "Email/SMS inbox had no filtering, making it hard to search through thousands of messages",
+      "resolution": "Added multi-criteria filtering (date range, sender, status, tags) with server-side pagination and indexed search queries"
+    },
+    {
+      "issue": "Chat messages were lost on page refresh with no persistence layer",
+      "resolution": "Integrated WebSocket-based real-time messaging with message history stored in the database, ensuring conversations survive page reloads"
+    }
+  ]
+}

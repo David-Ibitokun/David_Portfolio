@@ -1,4 +1,4 @@
-import SumiaPreview from '../assets/images/Sumia_Preview.webp';
+import NextStepPreview from '../assets/images/NextStep/NextStep-Home.webp';
 import TcnMlpPreview from '../assets/images/TCN_MLP_Preview.webp';
 import { FiCode, FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
@@ -9,12 +9,12 @@ import SmartImage from '../components/SmartImage.jsx';
 export default function Projects() {
   const projects = [
     {
-      name: 'E-Commerce',
+      name: 'NextStep Navigator',
       description:
-        'A robust backend architecture for an e-commerce platform featuring secure user authentication, inventory management.',
-      url: 'https://davidibitokun.pythonanywhere.com/',
-      image: SumiaPreview,
-      tags: ['Django', 'SQLlite'],
+        'A full-stack AI-powered career guidance platform for career discovery, personalized recommendations, skills roadmaps, and learning resources.',
+      url: 'https://nextstep-phi-ruddy.vercel.app',
+      image: NextStepPreview,
+      tags: ['React', 'Django REST Framework', 'Google Gemini API'],
     },
     {
       name: 'AI Crop-Climate Prediction and Evaluation',

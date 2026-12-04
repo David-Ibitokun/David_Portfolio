@@ -1,0 +1,44 @@
+{
+  "id": "2",
+  "title": "Smmleet",
+  "image": "smmleet/smmleet.webp",
+  "gallery": [
+    "smmleet/smmleet.webp",
+    "smmleet/smmleet-login.webp",
+    "smmleet/smmleet-register.webp"
+  ],
+  "link": "https://smmleet.com",
+  "highlight": "SMS activation & dashboard optimization",
+  "tech": ["Python", "Django", "REST API", "SQL", "GrizzlySMS API"],
+  "overview": "Smmleet is an SMS activation and rental service platform. I architected the core SMS workflows, designed REST APIs, optimized database performance, and modernized the entire Django dashboard experience.",
+  "roles": [
+    "Backend Developer — Architected Django-based SMS activation and rental workflows via GrizzlySMS API",
+    "API Engineer — Designed REST API endpoints, models, migrations, views, serializers, and admin tooling",
+    "Performance Engineer — Optimized dashboard data access with deferred fields and SQL annotations",
+    "Frontend Developer — Modernized the dashboard with modular templates, dynamic routing, and responsive layouts"
+  ],
+  "contributions": [
+    "Architected Django-based SMS activation and rental workflows using the GrizzlySMS API, delivering service selection, country availability, status tracking, cancellation, extension, completion, and SMS-code retrieval capabilities",
+    "Designed REST API endpoints, models, migrations, views, serializers, and admin tooling for SMS activations",
+    "Optimized dashboard and announcement data access with deferred fields and SQL annotations, reducing query overhead and page response times",
+    "Modernized the Django dashboard experience by modularizing shared templates, extracting the sidebar, implementing dynamic page routing, improving responsive/mobile layouts, and integrating wallet context across payments and SMS workflows, increasing task completion"
+  ],
+  "issuesResolved": [
+    {
+      "issue": "API calls to GrizzlySMS would occasionally fail silently, leaving orders in a pending state",
+      "resolution": "Implemented a retry mechanism with exponential backoff and a background task that reconciles stuck orders with the API provider's status endpoint"
+    },
+    {
+      "issue": "Dashboard queries were causing N+1 database query problems, leading to 5-8 second page loads",
+      "resolution": "Added select_related and prefetch_related across all list queries, introduced database indexes on frequently filtered columns, and reduced load times to under 2s"
+    },
+    {
+      "issue": "Service pricing updates required code changes and redeployment",
+      "resolution": "Built an admin pricing configuration panel that allows dynamic pricing updates stored in the database, eliminating the need for code deploys for pricing changes"
+    },
+    {
+      "issue": "No visibility into API rate limit status, causing sudden service outages",
+      "resolution": "Added rate limit monitoring with visual dashboard indicators and automatic throttling when approaching provider limits"
+    }
+  ]
+}

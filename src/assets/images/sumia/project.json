@@ -1,0 +1,44 @@
+{
+  "title": "E-commerce Dashboard",
+  "image": "sumia/Sumia_Preview.webp",
+  "gallery": [
+    "sumia/Sumia_Preview.webp",
+    "sumia/Sumia-login.webp",
+    "sumia/Sumia-register.webp"
+  ],
+  "link": "https://davidibitokun.pythonanywhere.com/",
+  "highlight": "Full-stack web application",
+  "tech": ["Django", "React", "SQL"],
+  "overview": "A full-stack e-commerce platform with a Django backend and React frontend. I designed the database schema, built data management workflows, and implemented the admin dashboard.",
+  "roles": [
+    "Full-Stack Developer — Built the complete application from database design through frontend implementation",
+    "Database Designer — Created normalized relational database schema for products, orders, users, and inventory",
+    "API Developer — Designed RESTful endpoints connecting the Django backend to the React frontend"
+  ],
+  "contributions": [
+    "Designed and implemented a normalized relational database schema covering products, categories, orders, users, and inventory tracking",
+    "Built RESTful API endpoints in Django for CRUD operations on all entities, with proper authentication and authorization",
+    "Developed React-based admin dashboard with real-time sales metrics, inventory alerts, and order management",
+    "Implemented data management workflows for product uploads, order processing, and inventory reconciliation",
+    "Built user authentication and role-based access control for admin, manager, and customer roles",
+    "Configured deployment on PythonAnywhere with proper environment variables and production settings"
+  ],
+  "issuesResolved": [
+    {
+      "issue": "Inventory tracking was not real-time, leading to overselling when multiple users purchased simultaneously",
+      "resolution": "Implemented database-level row locking (select_for_update) during checkout to prevent race conditions and ensure accurate inventory counts"
+    },
+    {
+      "issue": "API responses were slow due to unoptimized queries fetching all related data",
+      "resolution": "Added pagination, field-level filtering, and select_related/prefetch_related to reduce response payloads and query counts"
+    },
+    {
+      "issue": "React frontend had no error boundaries, causing full app crashes on API failures",
+      "resolution": "Implemented React error boundaries and graceful fallback UI, ensuring the dashboard remains partially functional even when individual API calls fail"
+    },
+    {
+      "issue": "No data backup strategy — a server issue could result in complete data loss",
+      "resolution": "Set up automated database backups with scheduled dumps and configured Django's database routing for read replicas"
+    }
+  ]
+}

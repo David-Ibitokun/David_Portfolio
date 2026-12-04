@@ -1,215 +1,70 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FiArrowLeft, FiExternalLink, FiCheckCircle, FiAlertCircle, FiImage, FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
 import SmartImage from '../../components/SmartImage.jsx';
-import LeetxenderImg from '../../assets/images/leetxender.webp';
-import LeetxenderLoginImg from '../../assets/images/leetxender/leetxender-login.webp';
-import LeetxenderRegisterImg from '../../assets/images/leetxender/leetxender-register.webp';
-import SmmleetImg from '../../assets/images/smmleet.webp';
-import SmmleetLoginImg from '../../assets/images/smmleet/smmleet-login.webp';
-import SmmleetRegisterImg from '../../assets/images/smmleet/smmleet-register.webp';
-import TcnMlpImg from '../../assets/images/TCN_MLP_Preview.webp';
-import TcnMlpInputImg from '../../assets/images/tcn-mlp/tcn-mlp-input-page.webp';
-import TcnMlpResultImg from '../../assets/images/tcn-mlp/tcn-mlp-result-page.webp';
-import EcommerceImg from '../../assets/images/Sumia_Preview.webp';
-import EcommerceLoginImg from '../../assets/images/sumia/Sumia-login.webp';
-import EcommerceRegisterImg from '../../assets/images/sumia/Sumia-register.webp';
+import leetxenderProject from '../../assets/images/leetxender/project.json';
+import smmleetProject from '../../assets/images/smmleet/project.json';
+import tcnMlpProject from '../../assets/images/tcn-mlp/project.json';
+import nextStepProject from '../../assets/images/NextStep/project.json';
 
-const projectData = {
-  '1': {
-    id: '1',
-    title: 'LeetXender Platform',
-    image: LeetxenderImg,
-    gallery: [LeetxenderImg, LeetxenderLoginImg, LeetxenderRegisterImg],
-    link: 'https://leetxender.com',
-    highlight: 'Platform modernization & UX redesign',
-    tech: ['Python', 'Django', 'JavaScript', 'AJAX', 'Tailwind CSS', 'Bootstrap', 'Chart.js', 'CSV'],
-    overview:
-      'LeetXender is a customer operations platform built on Django, supporting support dashboards, ticketing, chat experiences, analytics, CRM, and internal operations. I spearheaded the modernization of the entire platform, improving usability, mobile accessibility, and cross-team efficiency.',
-    roles: [
-      'Frontend Developer — Redesigned UI/UX for support dashboards, ticketing, and chat interfaces with responsive Tailwind CSS and Bootstrap patterns',
-      'Full-Stack Engineer — Architected AJAX-driven CRUD, search, sorting, and caching workflows for contacts, automation rules, and campaign management',
-      'Systems Optimizer — Optimized email/SMS communication systems with improved inbox filtering, compose validation, and campaign activity reporting',
-      'Security Engineer — Designed and shipped secure account management flows including password change, account deletion, and profile form validation'
-    ],
-    contributions: [
-      'Spearheaded the modernization of the Django-based customer operations platform by redesigning support dashboards, ticketing flows, chat experiences, and analytics views with responsive Tailwind CSS and Bootstrap patterns, improving usability, mobile accessibility, and cross-team efficiency across support, CRM, and internal operations',
-      'Architected AJAX-driven CRUD, search, sorting, and caching workflows for contacts, automation rules, and campaign management, reducing manual admin work, accelerating data access, and improving operational throughput across high-volume customer communication workflows',
-      'Optimized communication and engagement systems by improving inbox filtering, compose validation, reply/forward handling, and campaign activity reporting across email and SMS channels, increasing data accuracy, reducing user friction, and improving visibility into outbound performance',
-      'Designed and shipped secure account management enhancements, including password change, account deletion, and profile form validation flows, strengthening self-service user controls, reducing support overhead, and improving trust and compliance in authentication workflows',
-      'Built analytics-rich, mobile-first dashboards and global search capabilities using Python, Django, JavaScript, AJAX, Chart.js, and responsive frontend tooling, enabling faster decision-making, better operational insight discovery, and a more scalable user experience for business teams',
-      'Integrated CSV import and data processing workflows for bulk contact and campaign operations'
-    ],
-    issuesResolved: [
-      {
-        issue: 'Slow page loads on the support dashboard due to unoptimized database queries and full-page reloads',
-        resolution:
-          'Implemented AJAX partial page updates and added database query caching with Django\'s select_related/prefetch_related, reducing load times from ~4s to under 1s'
-      },
-      {
-        issue: 'Ticket classification was entirely manual, causing delays in routing urgent requests',
-        resolution:
-          'Built a tag-based auto-routing system that parses incoming ticket content and assigns priority labels, cutting manual triage time by ~50%'
-      },
-      {
-        issue: 'Email/SMS inbox had no filtering, making it hard to search through thousands of messages',
-        resolution:
-          'Added multi-criteria filtering (date range, sender, status, tags) with server-side pagination and indexed search queries'
-      },
-      {
-        issue: 'Chat messages were lost on page refresh with no persistence layer',
-        resolution:
-          'Integrated WebSocket-based real-time messaging with message history stored in the database, ensuring conversations survive page reloads'
-      }
-    ]
-  },
-  '2': {
-    id: '2',
-    title: 'Smmleet',
-    image: SmmleetImg,
-    gallery: [SmmleetImg, SmmleetLoginImg, SmmleetRegisterImg],
-    link: 'https://smmleet.com',
-    highlight: 'SMS activation & dashboard optimization',
-    tech: ['Python', 'Django', 'REST API', 'SQL', 'GrizzlySMS API'],
-    overview:
-      'Smmleet is an SMS activation and rental service platform. I architected the core SMS workflows, designed REST APIs, optimized database performance, and modernized the entire Django dashboard experience.',
-    roles: [
-      'Backend Developer — Architected Django-based SMS activation and rental workflows via GrizzlySMS API',
-      'API Engineer — Designed REST API endpoints, models, migrations, views, serializers, and admin tooling',
-      'Performance Engineer — Optimized dashboard data access with deferred fields and SQL annotations',
-      'Frontend Developer — Modernized the dashboard with modular templates, dynamic routing, and responsive layouts'
-    ],
-    contributions: [
-      'Architected Django-based SMS activation and rental workflows using the GrizzlySMS API, delivering service selection, country availability, status tracking, cancellation, extension, completion, and SMS-code retrieval capabilities',
-      'Designed REST API endpoints, models, migrations, views, serializers, and admin tooling for SMS activations',
-      'Optimized dashboard and announcement data access with deferred fields and SQL annotations, reducing query overhead and page response times',
-      'Modernized the Django dashboard experience by modularizing shared templates, extracting the sidebar, implementing dynamic page routing, improving responsive/mobile layouts, and integrating wallet context across payments and SMS workflows, increasing task completion'
-    ],
-    issuesResolved: [
-      {
-        issue: 'API calls to GrizzlySMS would occasionally fail silently, leaving orders in a pending state',
-        resolution:
-          'Implemented a retry mechanism with exponential backoff and a background task that reconciles stuck orders with the API provider\'s status endpoint'
-      },
-      {
-        issue: 'Dashboard queries were causing N+1 database query problems, leading to 5-8 second page loads',
-        resolution:
-          'Added select_related and prefetch_related across all list queries, introduced database indexes on frequently filtered columns, and reduced load times to under 2s'
-      },
-      {
-        issue: 'Service pricing updates required code changes and redeployment',
-        resolution:
-          'Built an admin pricing configuration panel that allows dynamic pricing updates stored in the database, eliminating the need for code deploys for pricing changes'
-      },
-      {
-        issue: 'No visibility into API rate limit status, causing sudden service outages',
-        resolution:
-          'Added rate limit monitoring with visual dashboard indicators and automatic throttling when approaching provider limits'
-      }
-    ]
-  },
-  '3': {
-    id: '3',
-    title: 'AI Crop-Climate Prediction',
-    image: TcnMlpImg,
-    gallery: [TcnMlpImg, TcnMlpInputImg, TcnMlpResultImg],
-    link: 'https://nig-climate-with-dl.streamlit.app/',
-    highlight: 'ML model achieving R² 0.825 with interpretability',
-    tech: ['TensorFlow', 'Keras', 'Streamlit', 'Python', 'Ensemble Modeling'],
-    overview:
-      'A climate-informed crop-yield prediction platform covering 4 crops (rice, maize, yam, cassava) across 6 regions of Nigeria. Architected TCN-MLP ensemble models, built a production Streamlit application, and deployed explainable AI features.',
-    roles: [
-      'ML Engineer — Architected TCN-MLP ensemble architectures with stratified 5-fold cross-validation',
-      'Application Developer — Engineered a production-ready Streamlit app with interactive prediction and model evaluation',
-      'Data Engineer — Integrated NASA POWER climate data and processed agricultural datasets',
-      'ML Researcher — Implemented LOFO explainable AI and climate-impact analysis'
-    ],
-    contributions: [
-      'Architected an end-to-end climate-informed crop-yield prediction platform using TensorFlow/Keras, TCN-MLP architectures, ensemble modeling, and stratified 5-fold cross-validation, improving model generalization and achieving an overall R² of 0.825',
-      'Engineered a production-ready Streamlit application with interactive prediction, data exploration, model evaluation, climate-pattern analysis, and ensemble-interpretability workflows',
-      'Optimized the inference pipeline with cached model and artifact loading, configurable monthly climate sequences, robust validation, and improved error handling, reducing application load and prediction latency',
-      'Implemented explainable AI and climate-impact analysis using Leave-One-Feature-Out (LOFO), enabling stakeholders to interpret key climate drivers and make data-informed decisions',
-      'Spearheaded reproducible data and deployment workflows integrating NASA POWER climate data, processed agricultural datasets, model artifacts, automated reporting, and deployment documentation, supporting operational deployment across 4 crops (rice, maize, yam, cassava) and 6 regions of Nigeria'
-    ],
-    issuesResolved: [
-      {
-        issue: 'Initial single-model approach showed high variance across different crop-region combinations',
-        resolution:
-          'Implemented ensemble modeling with weighted averaging of TCN and MLP predictions, reducing variance by ~25% and improving overall R² from 0.76 to 0.825'
-      },
-      {
-        issue: 'Climate data from NASA POWER had missing values and inconsistent formatting across different regions',
-        resolution:
-          'Built a robust preprocessing pipeline with interpolation for missing values, outlier detection, and standardized formatting across all crop-region datasets'
-      },
-      {
-        issue: 'Model predictions were black-box — users couldn\'t understand which features drove predictions',
-        resolution:
-          'Integrated LOFO feature importance analysis that ranks climate features by their impact on predictions, giving users actionable insights into what matters most'
-      },
-      {
-        issue: 'Streamlit app initial load was slow due to model deserialization overhead',
-        resolution:
-          'Implemented model caching with @st.cache_resource and preloaded model weights, reducing initial load time from ~15s to under 3s'
-      }
-    ]
-  },
-  '4': {
-    id: '4',
-    title: 'E-commerce Dashboard',
-    image: EcommerceImg,
-    gallery: [EcommerceImg, EcommerceLoginImg, EcommerceRegisterImg],
-    link: 'https://davidibitokun.pythonanywhere.com/',
-    highlight: 'Full-stack web application',
-    tech: ['Django', 'React', 'SQL'],
-    overview:
-      'A full-stack e-commerce platform with a Django backend and React frontend. I designed the database schema, built data management workflows, and implemented the admin dashboard.',
-    roles: [
-      'Full-Stack Developer — Built the complete application from database design through frontend implementation',
-      'Database Designer — Created normalized relational database schema for products, orders, users, and inventory',
-      'API Developer — Designed RESTful endpoints connecting the Django backend to the React frontend'
-    ],
-    contributions: [
-      'Designed and implemented a normalized relational database schema covering products, categories, orders, users, and inventory tracking',
-      'Built RESTful API endpoints in Django for CRUD operations on all entities, with proper authentication and authorization',
-      'Developed React-based admin dashboard with real-time sales metrics, inventory alerts, and order management',
-      'Implemented data management workflows for product uploads, order processing, and inventory reconciliation',
-      'Built user authentication and role-based access control for admin, manager, and customer roles',
-      'Configured deployment on PythonAnywhere with proper environment variables and production settings'
-    ],
-    issuesResolved: [
-      {
-        issue: 'Inventory tracking was not real-time, leading to overselling when multiple users purchased simultaneously',
-        resolution:
-          'Implemented database-level row locking (select_for_update) during checkout to prevent race conditions and ensure accurate inventory counts'
-      },
-      {
-        issue: 'API responses were slow due to unoptimized queries fetching all related data',
-        resolution:
-          'Added pagination, field-level filtering, and select_related/prefetch_related to reduce response payloads and query counts'
-      },
-      {
-        issue: 'React frontend had no error boundaries, causing full app crashes on API failures',
-        resolution:
-          'Implemented React error boundaries and graceful fallback UI, ensuring the dashboard remains partially functional even when individual API calls fail'
-      },
-      {
-        issue: 'No data backup strategy — a server issue could result in complete data loss',
-        resolution:
-          'Set up automated database backups with scheduled dumps and configured Django\'s database routing for read replicas'
-      }
-    ]
+const imageAssets = import.meta.glob(
+  '../../assets/images/{leetxender,smmleet,tcn-mlp,NextStep}/**/*.webp',
+  {
+    eager: true,
+    import: 'default'
   }
-};
+);
+
+const projectData = [
+  leetxenderProject,
+  smmleetProject,
+  tcnMlpProject,
+  nextStepProject
+].reduce((projects, project) => {
+  const resolveImage = (imagePath) =>
+    imageAssets[`../../assets/images/${imagePath}`];
+
+  projects[project.id] = {
+    ...project,
+    image: resolveImage(project.image),
+    gallery: project.gallery.map(resolveImage)
+  };
+  return projects;
+}, {});
 
 export default function ProjectDetail() {
   const { id } = useParams();
   const project = projectData[id];
   const [activeImage, setActiveImage] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const thumbnailCarouselRef = useRef(null);
 
   const closeGallery = () => setIsGalleryOpen(false);
+
+  useEffect(() => {
+    setActiveImage(0);
+  }, [id]);
+
+  useEffect(() => {
+    const carousel = thumbnailCarouselRef.current;
+    const thumbnail = carousel?.children[activeImage];
+    if (!carousel || !thumbnail) return;
+
+    const thumbnailLeft = thumbnail.offsetLeft - carousel.offsetLeft;
+    const thumbnailRight = thumbnailLeft + thumbnail.offsetWidth;
+    const visibleLeft = carousel.scrollLeft;
+    const visibleRight = visibleLeft + carousel.clientWidth;
+
+    if (thumbnailLeft < visibleLeft) {
+      carousel.scrollTo({ left: thumbnailLeft, behavior: 'smooth' });
+    } else if (thumbnailRight > visibleRight) {
+      carousel.scrollTo({
+        left: thumbnailRight - carousel.clientWidth,
+        behavior: 'smooth'
+      });
+    }
+  }, [activeImage, id]);
 
   const showPreviousImage = () => {
     setActiveImage((current) => (current - 1 + project.gallery.length) % project.gallery.length);
@@ -359,28 +214,52 @@ export default function ProjectDetail() {
                   Open full view
                 </span>
               </button>
-              <div className="mt-3 grid grid-cols-3 gap-3">
-                {project.gallery.map((image, index) => (
-                  <button
-                    key={image}
-                    type="button"
-                    onClick={() => setActiveImage(index)}
-                    className={`relative aspect-[16/10] overflow-hidden rounded-lg border bg-surface-dim transition ${
-                      activeImage === index
-                        ? 'border-primary-container shadow-[0_0_12px_rgba(0,240,255,0.18)]'
-                        : 'border-outline-variant opacity-65 hover:border-primary-container/60 hover:opacity-100'
-                    }`}
-                    aria-label={`Show screenshot ${index + 1}`}
-                    aria-pressed={activeImage === index}
-                  >
-                    <SmartImage
-                      src={image}
-                      alt=""
-                      wrapperClassName="absolute inset-0"
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
-                ))}
+              <div className="mt-3 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={showPreviousImage}
+                  disabled={project.gallery.length < 2}
+                  aria-label="Show previous screenshot"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low text-on-surface transition hover:border-primary-container hover:text-primary-container disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <FiChevronLeft size={18} />
+                </button>
+                <div
+                  ref={thumbnailCarouselRef}
+                  className="flex min-w-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  aria-label="Project screenshots"
+                >
+                  {project.gallery.map((image, index) => (
+                    <button
+                      key={image}
+                      type="button"
+                      onClick={() => setActiveImage(index)}
+                      className={`relative aspect-[16/10] basis-[calc((100%_-_0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-lg border bg-surface-dim transition sm:basis-[calc((100%_-_1.5rem)/3)] ${
+                        activeImage === index
+                          ? 'border-primary-container shadow-[0_0_12px_rgba(0,240,255,0.18)]'
+                          : 'border-outline-variant opacity-65 hover:border-primary-container/60 hover:opacity-100'
+                      }`}
+                      aria-label={`Show screenshot ${index + 1}`}
+                      aria-pressed={activeImage === index}
+                    >
+                      <SmartImage
+                        src={image}
+                        alt=""
+                        wrapperClassName="absolute inset-0"
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={showNextImage}
+                  disabled={project.gallery.length < 2}
+                  aria-label="Show next screenshot"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low text-on-surface transition hover:border-primary-container hover:text-primary-container disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <FiChevronRight size={18} />
+                </button>
               </div>
               <p className="mt-3 font-code text-xs text-on-surface-variant">
                 {project.title} / screenshot {activeImage + 1} of {project.gallery.length}

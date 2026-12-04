@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import LeetxenderImg from '../../assets/images/leetxender.webp';
 import SmmleetImg from '../../assets/images/smmleet.webp';
 import TcnMlpImg from '../../assets/images/TCN_MLP_Preview.webp';
-import EcommerceImg from '../../assets/images/Sumia_Preview.webp';
+import NextStepImg from '../../assets/images/NextStep/NextStep-Home.webp';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
 import HoverCard from '../../effects/HoverCard.jsx';
 import SmartImage from '../../components/SmartImage.jsx';
@@ -52,15 +52,16 @@ export default function ProjectsOverview() {
     },
     {
       id: 4,
-      title: 'E-commerce Dashboard',
-      image: EcommerceImg,
+      title: 'NextStep Navigator',
+      image: NextStepImg,
       keyPoints: [
-        'Full-stack web application with Django backend',
-        'Implemented database design and data management workflows'
+        'Built AI-powered career recommendations, search, and explainable guidance',
+        'Created skills roadmaps, multimedia guidance, and learning resources',
+        'Developed a React frontend with a Django REST API backend'
       ],
-      tech: ['Django', 'React', 'SQL'],
-      link: 'https://davidibitokun.pythonanywhere.com/',
-      highlight: 'Full-stack web application'
+      tech: ['React', 'Django REST Framework', 'PostgreSQL', 'Google Gemini API'],
+      link: 'https://nextstep-phi-ruddy.vercel.app',
+      highlight: 'Full-stack AI-powered career guidance platform'
     }
   ];
 

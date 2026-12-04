@@ -1,0 +1,45 @@
+{
+  "id": "3",
+  "title": "AI Crop-Climate Prediction",
+  "image": "tcn-mlp/TCN_MLP_Preview.webp",
+  "gallery": [
+    "tcn-mlp/TCN_MLP_Preview.webp",
+    "tcn-mlp/tcn-mlp-input-page.webp",
+    "tcn-mlp/tcn-mlp-result-page.webp"
+  ],
+  "link": "https://nig-climate-with-dl.streamlit.app/",
+  "highlight": "ML model achieving R² 0.825 with interpretability",
+  "tech": ["TensorFlow", "Keras", "Streamlit", "Python", "Ensemble Modeling"],
+  "overview": "A climate-informed crop-yield prediction platform covering 4 crops (rice, maize, yam, cassava) across 6 regions of Nigeria. Architected TCN-MLP ensemble models, built a production Streamlit application, and deployed explainable AI features.",
+  "roles": [
+    "ML Engineer — Architected TCN-MLP ensemble architectures with stratified 5-fold cross-validation",
+    "Application Developer — Engineered a production-ready Streamlit app with interactive prediction and model evaluation",
+    "Data Engineer — Integrated NASA POWER climate data and processed agricultural datasets",
+    "ML Researcher — Implemented LOFO explainable AI and climate-impact analysis"
+  ],
+  "contributions": [
+    "Architected an end-to-end climate-informed crop-yield prediction platform using TensorFlow/Keras, TCN-MLP architectures, ensemble modeling, and stratified 5-fold cross-validation, improving model generalization and achieving an overall R² of 0.825",
+    "Engineered a production-ready Streamlit application with interactive prediction, data exploration, model evaluation, climate-pattern analysis, and ensemble-interpretability workflows",
+    "Optimized the inference pipeline with cached model and artifact loading, configurable monthly climate sequences, robust validation, and improved error handling, reducing application load and prediction latency",
+    "Implemented explainable AI and climate-impact analysis using Leave-One-Feature-Out (LOFO), enabling stakeholders to interpret key climate drivers and make data-informed decisions",
+    "Spearheaded reproducible data and deployment workflows integrating NASA POWER climate data, processed agricultural datasets, model artifacts, automated reporting, and deployment documentation, supporting operational deployment across 4 crops (rice, maize, yam, cassava) and 6 regions of Nigeria"
+  ],
+  "issuesResolved": [
+    {
+      "issue": "Initial single-model approach showed high variance across different crop-region combinations",
+      "resolution": "Implemented ensemble modeling with weighted averaging of TCN and MLP predictions, reducing variance by ~25% and improving overall R² from 0.76 to 0.825"
+    },
+    {
+      "issue": "Climate data from NASA POWER had missing values and inconsistent formatting across different regions",
+      "resolution": "Built a robust preprocessing pipeline with interpolation for missing values, outlier detection, and standardized formatting across all crop-region datasets"
+    },
+    {
+      "issue": "Model predictions were black-box — users couldn't understand which features drove predictions",
+      "resolution": "Integrated LOFO feature importance analysis that ranks climate features by their impact on predictions, giving users actionable insights into what matters most"
+    },
+    {
+      "issue": "Streamlit app initial load was slow due to model deserialization overhead",
+      "resolution": "Implemented model caching with @st.cache_resource and preloaded model weights, reducing initial load time from ~15s to under 3s"
+    }
+  ]
+}

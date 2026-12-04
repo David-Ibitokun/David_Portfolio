@@ -1,0 +1,86 @@
+{
+  "id": "4",
+  "title": "NextStep Navigator",
+  "image": "NextStep/NextStep-Home.webp",
+  "gallery": [
+    "NextStep/NextStep-Home.webp",
+    "NextStep/NextStep-Career.webp",
+    "NextStep/NextStep-Multimedia.webp",
+    "NextStep/NextStep-Profile.webp",
+    "NextStep/NextStep-Login.webp"
+  ],
+  "link": "https://nextstep-phi-ruddy.vercel.app",
+  "highlight": "Full-stack AI-powered career guidance platform",
+  "tech": [
+    "React",
+    "Vite",
+    "Django",
+    "Django REST Framework",
+    "PostgreSQL",
+    "Google Gemini API"
+  ],
+  "overview": "A full-stack career guidance platform for students, graduates, and professionals. It combines a React frontend with a Django REST API to support career discovery, AI-powered recommendations, skills assessment, personalized roadmaps, learning resources, multimedia guidance, and user profiles.",
+  "roles": [
+    "Full-Stack Developer — Built and improved user-facing career guidance features and the Django API that powers them",
+    "Frontend Developer — Developed React experiences for onboarding, career exploration, quizzes, profiles, and multimedia guidance",
+    "Backend and API Developer — Implemented authentication, AI integrations, persistence, validation, throttling, and analytics capabilities",
+    "DevOps Contributor — Configured CI workflows and deployment support for the frontend and backend"
+  ],
+  "contributions": [
+    "Implemented AI-powered career recommendations, fuzzy career search, saved items, and explainable guidance",
+    "Built career exploration features including interactive skills roadmaps, progression checklists, multimedia guidance, and enriched career resources",
+    "Created and improved onboarding, profile management, authentication, and user-facing feedback and success-story flows",
+    "Added relational persistence for generated AI content and integrated API-backed success stories",
+    "Strengthened Gemini API integration with input validation, timeouts, retries, and fallback handling",
+    "Improved authentication security and reliability, including hybrid cookie authentication and token handling",
+    "Added analytics capabilities including an admin dashboard, feedback triage queue, and 1–5 sentiment ratings",
+    "Improved API reliability and scalability with pagination, token-bucket throttling, and backend validation",
+    "Added WebP conversion for uploaded images and updated Lottie animation handling for frontend compatibility",
+    "Configured CI testing and Django settings, updated Python runtime configuration, and added Docker and Vercel deployment support",
+    "Documented project setup, deployment, and product requirements"
+  ],
+  "issuesResolved": [
+    {
+      "issue": "AI integrations could fail on invalid input or transient provider/network errors",
+      "resolution": "Added validation, request timeouts, retries, and fallback handling to make Gemini-backed features more resilient"
+    },
+    {
+      "issue": "Authentication flows needed stronger security and more reliable session behavior",
+      "resolution": "Improved authentication handling with hybrid cookie-based flows, token management, and related reliability fixes"
+    },
+    {
+      "issue": "Backend CI and logout checks were failing",
+      "resolution": "Updated Django settings and fixed authentication/logout issues; added CI testing to catch regressions"
+    },
+    {
+      "issue": "Growing API responses and AI endpoints needed better limits and usability",
+      "resolution": "Added pagination and token-bucket throttling, with validation for AI-related requests"
+    },
+    {
+      "issue": "Uploaded images and frontend animations needed consistent format and compatibility handling",
+      "resolution": "Converted uploaded images to WebP and refined Lottie animation loading and usage"
+    },
+    {
+      "issue": "Frontend and backend deployment setup needed clearer, repeatable configuration",
+      "resolution": "Added Docker setup and Vercel configuration, and documented deployment and project setup"
+    }
+  ],
+  "areasImpacted": [
+    {
+      "area": "Career discovery and AI guidance",
+      "impact": "Largest product area: AI career recommendations, fuzzy search, explainable recommendations, skills roadmaps, learning resources, and multimedia guidance."
+    },
+    {
+      "area": "Backend APIs and data",
+      "impact": "Authentication, serializers, AI request handling and persistence, pagination, throttling, analytics, and success-story integrations."
+    },
+    {
+      "area": "Frontend experience",
+      "impact": "Onboarding, profile management, quizzes, career browsing, animations, contact handling, and responsive user feedback."
+    },
+    {
+      "area": "Delivery and maintainability",
+      "impact": "CI testing, Django configuration, Python runtime updates, Docker and Vercel deployment, image processing, and project documentation."
+    }
+  ]
+}
