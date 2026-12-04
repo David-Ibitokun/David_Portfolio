@@ -3,9 +3,9 @@ import { lazy, Suspense, useEffect } from 'react';
 import Navbar from './components/navbar.jsx';
 import Index from './pages/Index.jsx';
 import Footer from './components/footer.jsx';
+// import References from './pages/references.jsx';
 import CursorGlow from './effects/CursorGlow.jsx';
 import PageSkeleton from './components/PageSkeleton.jsx';
-import References from './pages/references.jsx';
 
 const ProjectsOverview = lazy(() =>
   import('./pages/project_page/projects-index.jsx')
@@ -53,7 +53,7 @@ function App() {
               <Route path="/" element={<Index />} />
               <Route path="/projects" element={<ProjectsOverview />} />
               <Route path="/projects/:id" element={<ProjectDetail />} />
-              <Route path="/references" element={<References />} />
+              {/* <Route path="/references" element={<References />} /> */}
             </Routes>
           </Suspense>
         </main>
