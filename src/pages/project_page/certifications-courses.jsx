@@ -1,6 +1,6 @@
 import { FaCertificate } from 'react-icons/fa';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
-import TiltCard from '../../effects/TiltCard.jsx';
+import HoverCard from '../../effects/HoverCard.jsx';
 
 export default function CertificationsCourses() {
   const certifications = [
@@ -40,7 +40,7 @@ export default function CertificationsCourses() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {certifications.map((certification) => (
               <AnimatedSection key={certification.id} animation="fade-left">
-                <TiltCard>
+                <HoverCard>
                   <div className="rounded-2xl border border-outline-variant bg-surface-container-low p-6 transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_25px_rgba(0,240,255,0.08)]">
                     <h4 className="mb-2 font-headline text-xl text-on-surface">
                       {certification.title}
@@ -49,7 +49,7 @@ export default function CertificationsCourses() {
                       {certification.issuer} • {certification.date}
                     </p>
                   </div>
-                </TiltCard>
+                </HoverCard>
               </AnimatedSection>
             ))}
           </div>

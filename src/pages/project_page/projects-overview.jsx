@@ -6,7 +6,8 @@ import SmmleetImg from '../../assets/images/smmleet.webp';
 import TcnMlpImg from '../../assets/images/TCN_MLP_Preview.webp';
 import EcommerceImg from '../../assets/images/Sumia_Preview.webp';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
-import TiltCard from '../../effects/TiltCard.jsx';
+import HoverCard from '../../effects/HoverCard.jsx';
+import SmartImage from '../../components/SmartImage.jsx';
 
 export default function ProjectsOverview() {
   const projects = [
@@ -98,10 +99,10 @@ export default function ProjectsOverview() {
       <div className="mx-auto max-w-[1200px]">
         {/* Header */}
         <AnimatedSection animation="fade-up" className="mb-16">
-          {/* <span className="font-code text-xs text-primary-container uppercase tracking-widest">
-            // Projects
-          </span> */}
-          <h2 className="mt-4 font-headline text-5xl font-bold text-on-surface leading-tight">
+          <span className="font-code text-sm text-primary-container">
+            // PROJECTS
+          </span>
+          <h2 className="mt-2 font-headline text-4xl text-on-surface">
             Featured Work
           </h2>
           <p className="mt-5 text-on-surface-variant max-w-xl leading-relaxed text-base">
@@ -120,6 +121,7 @@ export default function ProjectsOverview() {
               <div className="flex items-center gap-3">
                 {selectedTechs.length > 0 && (
                   <button
+                    type="button"
                     onClick={clearFilters}
                     className="text-xs text-primary-container hover:opacity-70 font-semibold transition"
                   >
@@ -127,9 +129,12 @@ export default function ProjectsOverview() {
                   </button>
                 )}
                 {/* View Mode Toggle */}
-                <div className="flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant">
+                <div className="flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant" role="group" aria-label="View mode">
                   <button
+                    type="button"
                     onClick={() => setViewMode('grid')}
+                    aria-pressed={viewMode === 'grid'}
+                    aria-label="Grid view"
                     className={`p-2 rounded transition-all duration-200 ${
                       viewMode === 'grid'
                         ? 'bg-primary-container text-on-primary-container'
@@ -140,7 +145,10 @@ export default function ProjectsOverview() {
                     <FiGrid size={18} />
                   </button>
                   <button
+                    type="button"
                     onClick={() => setViewMode('list')}
+                    aria-pressed={viewMode === 'list'}
+                    aria-label="List view"
                     className={`p-2 rounded transition-all duration-200 ${
                       viewMode === 'list'
                         ? 'bg-primary-container text-on-primary-container'
@@ -155,10 +163,12 @@ export default function ProjectsOverview() {
             </div>
 
             {/* Tech Filter Tags */}
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter projects by technology">
               {allTechs.map(tech => (
                 <button
                   key={tech}
+                  type="button"
+                  aria-pressed={selectedTechs.includes(tech)}
                   onClick={() => toggleTech(tech)}
                   className={`px-4 py-2.5 rounded-lg text-xs font-medium transition-all duration-200 ${
                     selectedTechs.includes(tech)
@@ -190,17 +200,18 @@ export default function ProjectsOverview() {
                   : 'space-y-6'
               }
             >
-              {filteredProjects.map((project, index) => (
+              {filteredProjects.map((project) => (
                 <AnimatedSection key={project.id} animation="fade-left">
                   {viewMode === 'grid' ? (
                     // Grid View Card
-                    <TiltCard>
+                    <HoverCard>
                       <article className="group h-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col">
                         {/* Image Preview */}
                         <div className="relative h-60 overflow-hidden border-b border-outline-variant bg-surface-dim">
-                          <img
+                          <SmartImage
                             src={project.image}
                             alt={project.title}
+                            wrapperClassName="absolute inset-0"
                             className="h-full w-full object-cover opacity-60 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
                           />
                           <div className="absolute top-4 right-4 flex items-center gap-2 rounded border border-outline-variant bg-surface/90 px-3 py-1 font-code text-xs text-primary-container backdrop-blur transition-all group-hover:bg-primary-container/10">
@@ -279,16 +290,17 @@ export default function ProjectsOverview() {
                         </div>
                         </div>
                       </article>
-                    </TiltCard>
+                    </HoverCard>
                   ) : (
                     // List View Card
                     <article className="group overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
                       <div className="flex flex-col md:flex-row">
                         {/* Image Preview */}
                         <div className="relative w-full md:w-64 h-48 md:h-auto overflow-hidden border-b md:border-b-0 md:border-r border-outline-variant bg-surface-dim flex-shrink-0">
-                          <img
+                          <SmartImage
                             src={project.image}
                             alt={project.title}
+                            wrapperClassName="absolute inset-0"
                             className="h-full w-full object-cover opacity-60 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
                           />
                           <div className="absolute top-4 right-4 flex items-center gap-2 rounded border border-outline-variant bg-surface/90 px-3 py-1 font-code text-xs text-primary-container backdrop-blur transition-all group-hover:bg-primary-container/10">
@@ -371,6 +383,7 @@ export default function ProjectsOverview() {
                 No projects match the selected technologies.
               </p>
               <button
+                type="button"
                 onClick={clearFilters}
                 className="mt-4 px-4 py-2 text-sm font-medium text-primary-container hover:underline"
               >

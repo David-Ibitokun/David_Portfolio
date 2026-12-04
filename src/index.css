@@ -10,6 +10,7 @@
   --color-surface-container: #1d2022;
   --color-surface-container-high: #272b2c;
   --color-surface-container-highest: #313536;
+  --color-surface-variant: #313536;
   --color-on-surface: #e0e3e5;
   --color-on-surface-variant: #b9cacb;
   --color-inverse-surface: #e0e3e4;
@@ -94,6 +95,7 @@ html.light {
   --color-surface-container: #eef1f2;
   --color-surface-container-high: #e4e8ea;
   --color-surface-container-highest: #dae0e2;
+  --color-surface-variant: #e4e8ea;
   --color-on-surface: #101415;
   --color-on-surface-variant: #3b494b;
   --color-inverse-surface: #101415;
@@ -190,6 +192,32 @@ html.light .glass-panel {
   animation: float 4s ease-in-out infinite;
 }
 
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-container-high);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-primary-container) 8%, transparent),
+    transparent
+  );
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   [data-visible] {
@@ -197,4 +225,17 @@ html.light .glass-panel {
     transition: none !important;
     transform: none !important;
   }
+
+  .skeleton::after {
+    display: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
 }

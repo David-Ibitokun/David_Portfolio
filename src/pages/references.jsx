@@ -1,6 +1,6 @@
 import { FaUserTie } from 'react-icons/fa';
 import AnimatedSection from '../effects/AnimatedSection.jsx';
-import TiltCard from '../effects/TiltCard.jsx';
+import HoverCard from '../effects/HoverCard.jsx';
 
 export default function References() {
   const references = [
@@ -37,11 +37,10 @@ export default function References() {
     <section id="references" className="px-5 py-24 md:px-6">
       <div className="mx-auto max-w-[1200px]">
         <AnimatedSection animation="fade-up" className="mb-16">
-          <p>Dummy Page</p>
-          <span className="font-code text-xs text-primary-container uppercase tracking-widest">
-            // References
+          <span className="font-code text-sm text-primary-container">
+            // REFERENCES
           </span>
-          <h2 className="mt-4 font-headline text-5xl font-bold text-on-surface leading-tight">
+          <h2 className="mt-2 font-headline text-4xl text-on-surface">
             Professional References
           </h2>
           <p className="mt-5 text-on-surface-variant max-w-xl leading-relaxed text-base">
@@ -50,9 +49,9 @@ export default function References() {
         </AnimatedSection>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {references.map((ref, index) => (
+          {references.map((ref) => (
             <AnimatedSection key={ref.id} animation="fade-left">
-              <TiltCard>
+              <HoverCard>
                 <div className="rounded-2xl border border-outline-variant bg-surface-container-low p-6 transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_25px_rgba(0,240,255,0.08)] flex flex-col h-full">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-container/10">
@@ -91,18 +90,18 @@ export default function References() {
                     </p>
                   </div>
                 </div>
-              </TiltCard>
+              </HoverCard>
             </AnimatedSection>
           ))}
         </div>
 
-        <AnimatedSection animation="fade-up" className="mt-12 text-center">
+        {/* <AnimatedSection animation="fade-up" className="mt-12 text-center">
           <p className="text-sm text-on-surface-variant">
             Interested in connecting? Feel free to reach out via the{' '}
-            <a href="/contact" className="text-primary-container font-semibold hover:underline">Contact</a>{' '}
+            <a href="/#contact" className="text-primary-container font-semibold hover:underline">Contact</a>{' '}
             page.
           </p>
-        </AnimatedSection>
+        </AnimatedSection> */}
       </div>
     </section>
   );

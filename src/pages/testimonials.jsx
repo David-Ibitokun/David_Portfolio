@@ -1,6 +1,6 @@
 import { FaQuoteLeft } from 'react-icons/fa';
 import AnimatedSection from '../effects/AnimatedSection.jsx';
-import TiltCard from '../effects/TiltCard.jsx';
+import HoverCard from '../effects/HoverCard.jsx';
 
 export default function Testimonials() {
   const testimonials = [
@@ -32,7 +32,7 @@ export default function Testimonials() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {testimonials.map((testimonial) => (
               <AnimatedSection key={testimonial.id} animation="fade-left">
-                <TiltCard>
+                <HoverCard>
                   <div className="rounded-2xl border border-outline-variant bg-surface-container-low p-6 transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_25px_rgba(0,240,255,0.08)]">
                     <blockquote className="mb-4 border-l-2 border-primary-container/30 pl-4 italic text-on-surface-variant">
                       "{testimonial.quote}"
@@ -41,7 +41,7 @@ export default function Testimonials() {
                       {testimonial.author}
                     </p>
                   </div>
-                </TiltCard>
+                </HoverCard>
               </AnimatedSection>
             ))}
           </div>

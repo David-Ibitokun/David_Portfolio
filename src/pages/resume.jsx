@@ -1,178 +1,255 @@
-import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt, FaGraduationCap } from 'react-icons/fa';
+import { useRef, useState } from 'react';
+import { FaCalendarAlt, FaMapMarkerAlt, FaExternalLinkAlt } from 'react-icons/fa';
 import AnimatedSection from '../effects/AnimatedSection.jsx';
-import TiltCard from '../effects/TiltCard.jsx';
+
+const EDUCATION_DATA = [
+  {
+    id: 1,
+    degree: 'Bachelor of Technology in Computer Science',
+    institution: 'Bells University of Technology',
+    location: 'Ota, Ogun State, Nigeria',
+    date: '2021 – 2026',
+    description: [
+      'Focused on Software Engineering, Data Structures & Algorithms, Database Systems, and Distributed Systems.',
+      'Active contributor to tech community initiatives and peer development sessions.',
+    ],
+    skills: ['Software Engineering', 'Algorithms', 'Database Design', 'Distributed Systems'],
+  },
+];
+
+const EXPERIENCES_DATA = [
+  {
+    id: 5,
+    role: 'Full-Stack Developer',
+    company: 'Smmleet',
+    website: 'https://smmleet.com',
+    date: '2025 – Present',
+    location: 'Remote',
+    description: [
+      'Built Django-based SMS activation and rental workflows using the GrizzlySMS API, including service selection, status tracking, and SMS-code retrieval.',
+      'Designed REST API endpoints, models, migrations, views, serializers, and admin tooling for SMS activations.',
+      'Optimized dashboard and announcement queries with deferred fields and SQL annotations, reducing page response times.',
+      'Modernized the Django dashboard with modular templates, dynamic routing, responsive layouts, and wallet integration across payments and SMS workflows.',
+    ],
+    skills: ['Python / Django', 'REST API', 'SQL', 'Responsive Design', 'GrizzlySMS API'],
+  },
+  {
+    id: 4,
+    role: 'Full-Stack Developer',
+    company: 'LeetXender',
+    website: null,
+    date: '2025 – Present',
+    location: 'Remote',
+    description: [
+      'Redesigned a Django-based customer operations platform with Tailwind CSS and Bootstrap, improving support dashboards, ticketing, chat, and analytics.',
+      'Built AJAX-driven CRUD, search, and caching workflows for contacts, automation rules, and campaigns.',
+      'Improved inbox filtering, message validation, reply/forward handling, and campaign reporting across email and SMS.',
+      'Shipped secure account-management features including password changes, account deletion, and profile validation.',
+      'Developed mobile-first dashboards and global search with Python, Django, JavaScript, AJAX, and Chart.js.',
+    ],
+    skills: [
+      'Python / Django',
+      'JavaScript / AJAX',
+      'Tailwind CSS',
+      'Chart.js',
+      'HTML5 / CSS3',
+      'CSV Integration',
+    ],
+  },
+  {
+    id: 3,
+    role: 'Full-Stack Software Intern',
+    company: 'APTECH',
+    website: null,
+    date: 'March 2025 – August 2025',
+    location: 'Abeokuta, Ogun State, Nigeria',
+    description: [
+      'Architected and deployed scalable full-stack web applications with Django (e-commerce website) and React frontends.',
+      'Designed and optimized relational database schemas using SQL.',
+      'Performed data analytics and business intelligence tasks using MS Excel for data analysis.',
+    ],
+    skills: ['Django', 'React', 'SQL', 'MS Excel'],
+  },
+];
+
+const TABS = [
+  {
+    id: 'experience',
+    label: 'Experience',
+    count: EXPERIENCES_DATA.length,
+    entries: EXPERIENCES_DATA,
+  },
+  {
+    id: 'education',
+    label: 'Education',
+    count: EDUCATION_DATA.length,
+    entries: EDUCATION_DATA,
+  },
+];
 
 export default function Resume() {
-  const education = [
-    {
-      id: 1,
-      degree: 'Bachelor of Technology in Computer Science',
-      institution: 'Bells University of Technology, Ota',
-      date: '2021 - 2026',
-      description: []
-    }
-  ];
+  const [activeTab, setActiveTab] = useState('experience');
+  const tabRefs = useRef({});
 
-  const experiences = [
-    {
-      id: 3,
-      role: 'Intern',
-      company: 'APTECH',
-      website: null,
-      date: 'March 2025 – August 2025',
-      location: 'Abeokuta, Ogun State, Nigeria',
-      description: [
-        'Architected and deployed scalable full-stack web applications with Django (e-commerce website) and React frontends.',
-        'Designed and optimized relational database schemas using SQL.',
-        'Performed data analytics and business intelligence tasks using MS Excel for data analysis.'
-      ],
-      skills: ['Django', 'React', 'SQL', 'MS Excel']
-    },
-    {
-      id: 4,
-      role: 'Full-Stack Developer',
-      company: 'LeetXender',
-      website: null,
-      date: '2025 - Present',
-      location: 'Remote',
-      description: [
-        'Redesigned a Django-based customer operations platform with Tailwind CSS and Bootstrap, improving support dashboards, ticketing, chat, and analytics.',
-        'Built AJAX-driven CRUD, search, and caching workflows for contacts, automation rules, and campaigns.',
-        'Improved inbox filtering, message validation, reply/forward handling, and campaign reporting across email and SMS.',
-        'Shipped secure account-management features including password changes, account deletion, and profile validation.',
-        'Developed mobile-first dashboards and global search with Python, Django, JavaScript, AJAX, and Chart.js.'
-      ],
-      skills: ['Python / Django', 'JavaScript / AJAX', 'Tailwind CSS / Bootstrap', 'Chart.js', 'HTML / CSS', 'CSV import']
-    },
-    {
-      id: 5,
-      role: 'Full-Stack Developer',
-      company: 'Smmleet',
-      website: null,
-      date: '2025 - Present',
-      location: 'Remote',
-      description: [
-        'Built Django-based SMS activation and rental workflows using the GrizzlySMS API, including service selection, status tracking, and SMS-code retrieval.',
-        'Designed REST API endpoints, models, migrations, views, serializers, and admin tooling for SMS activations.',
-        'Optimized dashboard and announcement queries with deferred fields and SQL annotations, reducing page response times.',
-        'Modernized the Django dashboard with modular templates, dynamic routing, responsive layouts, and wallet integration across payments and SMS workflows.'
-      ],
-      skills: ['Python / Django', 'REST API', 'SQL', 'Responsive Design', 'GrizzlySMS API']
+  const activeTabConfig = TABS.find((tab) => tab.id === activeTab) ?? TABS[0];
+  const { entries } = activeTabConfig;
+
+  const handleTabKeyDown = (event) => {
+    const currentIndex = TABS.findIndex((tab) => tab.id === activeTab);
+    let nextIndex = null;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % TABS.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + TABS.length) % TABS.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = TABS.length - 1;
+    } else {
+      return;
     }
-  ];
+
+    event.preventDefault();
+    const nextTab = TABS[nextIndex];
+    setActiveTab(nextTab.id);
+    tabRefs.current[nextTab.id]?.focus();
+  };
 
   return (
-    <section id="resume" className="px-5 py-24 md:px-6">
+    <section id="resume" className="relative isolate overflow-hidden px-5 py-24 md:px-6">
+      {/* Background Ambient Glows */}
+      <div className="pointer-events-none absolute left-1/2 top-1/4 -z-10 h-96 w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-container/5 blur-[120px]" />
+
       <div className="mx-auto max-w-[1200px]">
-        <AnimatedSection animation="fade-up" className="mb-12">
+        {/* Section Header */}
+        <AnimatedSection animation="fade-up" className="mb-8">
           <span className="font-code text-sm text-primary-container">
-            // RESUME
+            // CAREER_LOG
           </span>
           <h2 className="mt-2 font-headline text-4xl text-on-surface">
-            Education and Experiences
+            Professional Roadmap
           </h2>
+
+          {/* Navigation Tabs */}
+          <div
+            role="tablist"
+            aria-label="Resume sections"
+            onKeyDown={handleTabKeyDown}
+            className="mt-8 inline-flex rounded-xl border border-outline-variant/40 bg-surface-container-lowest/80 p-1.5 backdrop-blur-md"
+          >
+            {TABS.map((tab) => {
+              const isSelected = tab.id === activeTab;
+
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  id={`resume-tab-${tab.id}`}
+                  aria-selected={isSelected}
+                  aria-controls="resume-panel"
+                  tabIndex={isSelected ? 0 : -1}
+                  ref={(element) => {
+                    tabRefs.current[tab.id] = element;
+                  }}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`rounded-lg px-6 py-2.5 text-sm font-medium transition-all duration-300 ${
+                    isSelected
+                      ? 'bg-primary-container text-on-primary shadow-lg shadow-primary-container/25'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
+                >
+                  <span>
+                    {tab.label} ({tab.count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </AnimatedSection>
 
-        <div className="relative">
-          <div className="absolute left-4 top-0 bottom-0 hidden w-px bg-outline-variant md:block" />
-          <div className="space-y-8">
-            {education.map((edu, index) => (
-              <AnimatedSection key={edu.id} animation="fade-left" delay={index * 150}>
-                <TiltCard className="relative md:ml-12">
-                  <div className="relative rounded-2xl border border-outline-variant bg-surface-container-low p-6 transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_25px_rgba(0,240,255,0.08)]">
-                    <span className="absolute -left-3 top-8 hidden h-6 w-6 rounded-full border-2 border-outline-variant bg-surface transition-colors duration-300 hover:border-primary-container md:block">
-                      <span className="absolute inset-1 rounded-full bg-primary-container animate-pulse" />
-                    </span>
+        {/* Timeline Content */}
+        <div
+          role="tabpanel"
+          id="resume-panel"
+          aria-labelledby={`resume-tab-${activeTab}`}
+          tabIndex={0}
+          className="relative"
+        >
+          <div className="space-y-10">
+            {entries.map((item, index) => (
+              <AnimatedSection
+                key={item.id}
+                animation="fade-up"
+                delay={index * 120}
+              >
+                <div className="group relative flex gap-6 md:gap-10">
+                  {/* Experience / Education Card */}
+                  <div className="flex-1">
+                    <div className="group/card relative overflow-hidden rounded-2xl border border-outline-variant/60 bg-surface-container-low/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:border-primary-container/60 hover:bg-surface-container-low/90 hover:shadow-[0_18px_40px_-16px_rgba(0,240,255,0.28)] md:p-8">
+                      {/* Top Accent Line */}
+                      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-primary-container/0 to-transparent transition-all duration-500 group-hover/card:via-primary-container" />
 
-                    <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                      <div className="flex-1">
-                        <h3 className="font-headline text-2xl text-on-surface">
-                          {edu.degree}
-                        </h3>
-                        <p className="mt-1 text-base font-semibold text-primary-container">
-                          {edu.institution}
-                        </p>
+                      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                        <div>
+                          <h3 className="font-headline text-2xl font-semibold tracking-tight text-on-surface transition-colors group-hover/card:text-primary-container">
+                            {item.role || item.degree}
+                          </h3>
 
-                        <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-on-surface-variant">
-                          <span className="flex items-center gap-1.5 transition-colors hover:text-primary-container">
-                            <FaCalendarAlt size={14} />
-                            {edu.date}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary-container/10 text-primary-container transition-all hover:bg-primary-container hover:text-on-primary">
-                        <FaGraduationCap size={20} />
-                      </div>
-                    </div>
-                  </div>
-                </TiltCard>
-              </AnimatedSection>
-            ))}
-
-            {experiences.map((experience, index) => (
-              <AnimatedSection key={experience.id} animation="fade-left" delay={index * 150}>
-                <TiltCard className="relative md:ml-12">
-                  <div className="relative rounded-2xl border border-outline-variant bg-surface-container-low p-6 transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_25px_rgba(0,240,255,0.08)]">
-                    <span className="absolute -left-3 top-8 hidden h-6 w-6 rounded-full border-2 border-outline-variant bg-surface transition-colors duration-300 hover:border-primary-container md:block">
-                      <span className="absolute inset-1 rounded-full bg-primary-container animate-pulse" />
-                    </span>
-
-                    <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                      <div className="flex-1">
-                        <h3 className="font-headline text-2xl text-on-surface">
-                          {experience.role}
-                        </h3>
-                        <p className="mt-1 text-base font-semibold text-primary-container">
-                          {experience.company}
-                          {experience.website && (
-                            <span className="text-on-surface-variant">
-                              {' '}
-                              ({experience.website})
+                          <div className="mt-1 oflex flex-wrap items-center gap-2">
+                            <span className="text-base font-semibold text-primary-container">
+                              {item.company || item.institution}
                             </span>
-                          )}
-                        </p>
-
-                        <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-on-surface-variant">
-                          <span className="flex items-center gap-1.5 transition-colors hover:text-primary-container">
-                            <FaCalendarAlt size={14} />
-                            {experience.date}
-                          </span>
-                          <span className="flex items-center gap-1.5 transition-colors hover:text-primary-container">
-                            <FaMapMarkerAlt size={14} />
-                            {experience.location}
-                          </span>
+                          </div>
                         </div>
 
-                        <ul className="mt-5 space-y-2 border-l-2 border-primary-container/30 pl-4">
-                          {experience.description.map((item, idx) => (
-                            <li
-                              key={idx}
-                              className="text-base leading-relaxed text-on-surface-variant transition-colors hover:text-on-surface"
-                            >
-                              {item}
+                        {/* Date Badge */}
+                        <div className="inline-flex items-center gap-1.5 self-start rounded-full border border-outline-variant/50 bg-surface-dim/80 px-3.5 py-1 text-xs font-medium text-on-surface-variant backdrop-blur-sm">
+                          <FaCalendarAlt size={12} className="text-primary-container" />
+                          <span>{item.date}</span>
+                        </div>
+                      </div>
+
+                      {/* Location Tag */}
+                      {item.location && (
+                        <div className="mt-2 flex items-center gap-1.5 text-xs text-on-surface-variant">
+                          <FaMapMarkerAlt size={12} className="text-primary-container/70" />
+                          <span>{item.location}</span>
+                        </div>
+                      )}
+
+                      {/* Bulleted Description */}
+                      {item.description?.length > 0 && (
+                        <ul className="mt-6 max-w-3xl space-y-2.5 text-sm leading-relaxed text-on-surface-variant">
+                          {item.description.map((bullet, idx) => (
+                            <li key={idx} className="flex items-start gap-3">
+                              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-container/60 group-hover/card:bg-primary-container" />
+                              <span>{bullet}</span>
                             </li>
                           ))}
                         </ul>
+                      )}
 
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {experience.skills.map((skill) => (
-                            <span
-                              key={skill}
-                              className="rounded-full bg-surface-dim px-3 py-1 text-xs font-medium text-on-surface-variant transition-all hover:bg-primary-container/10 hover:text-primary-container"
-                            >
-                              {skill}
-                            </span>
-                          ))}
+                      {/* Tech Stack / Skill Tags */}
+                      {item.skills?.length > 0 && (
+                        <div className="mt-6 border-t border-outline-variant/30 pt-5">
+                          <div className="flex flex-wrap gap-2">
+                            {item.skills.map((skill) => (
+                              <span
+                                key={skill}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-primary-container/10 bg-primary-container/5 px-3 py-1 text-xs font-medium text-primary-container transition-all duration-200 hover:border-primary-container/40 hover:bg-primary-container/15 hover:shadow-sm"
+                              >
+                                {/* <span className="h-1 w-1 rounded-full bg-primary-container" /> */}
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-
-                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary-container/10 text-primary-container transition-all hover:bg-primary-container hover:text-on-primary">
-                        <FaBriefcase size={20} />
-                      </div>
+                      )}
                     </div>
                   </div>
-                </TiltCard>
+                </div>
               </AnimatedSection>
             ))}
           </div>

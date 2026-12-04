@@ -27,3 +27,4 @@ page_view/
 .env
 .qwen/
 .kilo
+.qwen/settings.json

@@ -4,7 +4,7 @@ import Swal from 'sweetalert2';
 import { FiMail, FiMapPin } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import AnimatedSection from '../effects/AnimatedSection.jsx';
-import TiltCard from '../effects/TiltCard.jsx';
+import HoverCard from '../effects/HoverCard.jsx';
 
 function getSwalTheme() {
   const style = getComputedStyle(document.documentElement);
@@ -18,9 +18,8 @@ export default function Contact() {
   const form = useRef();
   const [isSending, setIsSending] = useState(false);
   const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
-  const whatsappUrl = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}`
-    : 'https://wa.me/?text=Hello%20David%2C%20I%20would%20like%20to%20connect.';
+  const hasWhatsApp = !!whatsappNumber;
+  const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
   const sendEmail = (e) => {
     e.preventDefault();
@@ -28,9 +27,9 @@ export default function Contact() {
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
     if (!publicKey) {
       Swal.fire({
-        title: 'Configuration Error',
-        text: 'EmailJS public key is missing. Please check your .env file.',
-        icon: 'error',
+        title: 'Messaging Unavailable',
+        text: `The contact form is temporarily offline. Please reach out directly at ibitokunmoro3@gmail.com${hasWhatsApp ? ' or on WhatsApp' : ''}.`,
+        icon: 'warning',
         ...getSwalTheme(),
       });
       return;
@@ -96,6 +95,7 @@ export default function Contact() {
               <FiMail size={20} className="text-primary-container transition-transform group-hover:scale-110" />
               ibitokunmoro3@gmail.com
             </a>
+            {hasWhatsApp && (
             <a
               href={whatsappUrl}
               target="_blank"
@@ -105,6 +105,7 @@ export default function Contact() {
               <FaWhatsapp size={20} className="text-primary-container transition-transform group-hover:scale-110" />
               Chat on WhatsApp
             </a>
+            )}
             <div className="group flex items-center gap-3 text-on-surface-variant">
               <FiMapPin size={20} className="text-primary-container transition-transform group-hover:scale-110" />
               Available Remotely
@@ -113,7 +114,7 @@ export default function Contact() {
         </AnimatedSection>
 
         <AnimatedSection animation="fade-left" delay={150}>
-          <TiltCard className="h-full">
+          <HoverCard className="h-full">
             <form
               ref={form}
               onSubmit={sendEmail}
@@ -121,25 +122,29 @@ export default function Contact() {
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="group">
-                  <label className="mb-2 block font-code text-xs text-on-surface-variant transition-colors group-hover:text-primary-container">
+                  <label htmlFor="contact-name" className="mb-2 block font-code text-xs text-on-surface-variant transition-colors group-hover:text-primary-container">
                     name
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     name="user_name"
                     required
+                    autoComplete="name"
                     placeholder="Enter name"
                     className="w-full rounded border border-outline-variant bg-surface-dim px-4 py-3 text-sm text-on-surface outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary-container focus:shadow-[0_0_10px_rgba(0,240,255,0.15)]"
                   />
                 </div>
                 <div className="group">
-                  <label className="mb-2 block font-code text-xs text-on-surface-variant transition-colors group-hover:text-primary-container">
+                  <label htmlFor="contact-email" className="mb-2 block font-code text-xs text-on-surface-variant transition-colors group-hover:text-primary-container">
                     email
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="user_email"
                     required
+                    autoComplete="email"
                     placeholder="Enter email"
                     className="w-full rounded border border-outline-variant bg-surface-dim px-4 py-3 text-sm text-on-surface outline-none transition-all placeholder:text-on-surface-variant/50 focus:border-primary-container focus:shadow-[0_0_10px_rgba(0,240,255,0.15)]"
                   />
@@ -147,10 +152,11 @@ export default function Contact() {
               </div>
 
               <div className="group mt-4">
-                <label className="mb-2 block font-code text-xs text-on-surface-variant transition-colors group-hover:text-primary-container">
+                <label htmlFor="contact-subject" className="mb-2 block font-code text-xs text-on-surface-variant transition-colors group-hover:text-primary-container">
                   subject
                 </label>
                 <input
+                  id="contact-subject"
                   type="text"
                   name="subject"
                   required
@@ -160,10 +166,11 @@ export default function Contact() {
               </div>
 
               <div className="group mt-4">
-                <label className="mb-2 block font-code text-xs text-on-surface-variant transition-colors group-hover:text-primary-container">
+                <label htmlFor="contact-message" className="mb-2 block font-code text-xs text-on-surface-variant transition-colors group-hover:text-primary-container">
                   message_payload
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   required
                   rows={5}
@@ -181,7 +188,7 @@ export default function Contact() {
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-500 group-hover:translate-x-full" />
               </button>
             </form>
-          </TiltCard>
+          </HoverCard>
         </AnimatedSection>
       </div>
     </section>

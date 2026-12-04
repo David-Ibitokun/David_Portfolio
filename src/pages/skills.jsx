@@ -1,6 +1,6 @@
 import { MdDns, MdDesktopWindows, MdArchitecture } from 'react-icons/md';
 import AnimatedSection from '../effects/AnimatedSection.jsx';
-import TiltCard from '../effects/TiltCard.jsx';
+import HoverCard from '../effects/HoverCard.jsx';
 
 export default function Skills() {
   const skillGroups = [
@@ -36,7 +36,7 @@ export default function Skills() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, index) => (
             <AnimatedSection key={group.title} animation="fade-up" delay={index * 100}>
-              <TiltCard className="h-full">
+              <HoverCard className="h-full">
                 <article className="h-full rounded-2xl border border-outline-variant bg-surface-container p-6 transition-all duration-300 hover:border-primary-container hover:shadow-[0_0_25px_rgba(0,240,255,0.1)]">
                   <div className="mb-6 flex items-start justify-between gap-4">
                     <div className="flex h-12 w-12 items-center justify-center rounded bg-surface-variant text-primary-container transition-transform duration-300 group-hover:scale-110">
@@ -56,7 +56,7 @@ export default function Skills() {
                     ))}
                   </ul>
                 </article>
-              </TiltCard>
+              </HoverCard>
             </AnimatedSection>
           ))}
         </div>

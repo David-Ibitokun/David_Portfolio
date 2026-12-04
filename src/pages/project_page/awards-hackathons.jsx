@@ -1,6 +1,6 @@
 import { FaTrophy } from 'react-icons/fa';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
-import TiltCard from '../../effects/TiltCard.jsx';
+import HoverCard from '../../effects/HoverCard.jsx';
 
 export default function AwardsHackathons() {
   const awards = [
@@ -34,7 +34,7 @@ export default function AwardsHackathons() {
           <div className="space-y-6">
             {awards.map((award) => (
               <AnimatedSection key={award.id} animation="fade-left">
-                <TiltCard>
+                <HoverCard>
                   <div className="rounded-2xl border border-outline-variant bg-surface-container-low p-6 transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_25px_rgba(0,240,255,0.08)]">
                     <h4 className="mb-2 font-headline text-xl text-on-surface">
                       {award.title}
@@ -46,7 +46,7 @@ export default function AwardsHackathons() {
                       {award.description}
                     </p>
                   </div>
-                </TiltCard>
+                </HoverCard>
               </AnimatedSection>
             ))}
           </div>

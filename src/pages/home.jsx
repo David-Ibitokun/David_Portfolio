@@ -1,6 +1,6 @@
 import Profile from '../assets/images/profile_pic_1.webp';
 import AnimatedSection from '../effects/AnimatedSection.jsx';
-import TiltCard from '../effects/TiltCard.jsx';
+import HoverCard from '../effects/HoverCard.jsx';
 import TextScramble from '../effects/TextScramble.jsx';
 import FloatingElement from '../effects/FloatingElement.jsx';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -14,6 +14,7 @@ export default function Home() {
   const whatsappUrl = whatsappNumber
     ? `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
     : `https://wa.me/?text=${whatsappMessage}`;
+  const hasWhatsApp = !!whatsappNumber;
 
   return (
     <section
@@ -76,7 +77,7 @@ export default function Home() {
           <div className="mt-6 flex flex-col gap-4 sm:flex-row">
             <a
               href="#contact"
-              className="group relative overflow-hidden rounded bg-primary-container px-8 py-4 text-center font-code text-sm font-bold text-on-primary transition-all hover:shadow-[0_0_25px_rgba(0,240,255,0.5)]"
+              className="group relative overflow-hidden rounded bg-primary-container px-8 py-4 text-center font-code text-sm font-bold text-on-primary transition-all hover:shadow-[0_0_25px_rgba(0,240,255,0.2)]"
             >
               <span className="relative z-10">INITIALIZE_CONTACT</span>
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-500 group-hover:translate-x-full" />
@@ -88,6 +89,7 @@ export default function Home() {
               VIEW_PROJECTS
             </a>
           </div>
+            {hasWhatsApp && (
             <a
               href={whatsappUrl}
               target="_blank"
@@ -104,12 +106,13 @@ export default function Home() {
               </span>
               <FiArrowUpRight size={17} className="ml-1 text-[#25D366] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
+            )}
 
         </AnimatedSection>
 
         <div className="relative flex justify-center md:col-span-5 md:justify-end">
           <FloatingElement duration={5}>
-            <TiltCard className="relative h-[400px] w-[300px] md:h-[500px] md:w-[400px]">
+            <HoverCard className="relative h-[400px] w-[300px] md:h-[500px] md:w-[400px]">
               <div className="absolute inset-0 rotate-3 scale-105 rounded-2xl border border-outline-variant bg-surface-container opacity-50 transition-transform duration-500 hover:rotate-6" />
               <div className="absolute inset-0 -rotate-2 scale-95 rounded-2xl border border-outline-variant/50 bg-surface-container-high opacity-50 transition-transform duration-500 hover:-rotate-4" />
 
@@ -145,7 +148,7 @@ export default function Home() {
                   10+ Projects
                 </span>
               </div>
-            </TiltCard>
+            </HoverCard>
           </FloatingElement>
         </div>
       </div>

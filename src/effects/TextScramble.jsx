@@ -6,6 +6,11 @@ export default function TextScramble({ text, className = '', delay = 0 }) {
   const [display, setDisplay] = useState(text);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(text);
+      return undefined;
+    }
+
     let frame = 0;
     const length = text.length;
     const totalFrames = length * 2 + 10;

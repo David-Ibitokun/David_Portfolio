@@ -3,7 +3,8 @@ import TcnMlpPreview from '../assets/images/TCN_MLP_Preview.webp';
 import { FiCode, FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import AnimatedSection from '../effects/AnimatedSection.jsx';
-import TiltCard from '../effects/TiltCard.jsx';
+import HoverCard from '../effects/HoverCard.jsx';
+import SmartImage from '../components/SmartImage.jsx';
 
 export default function Projects() {
   const projects = [
@@ -39,12 +40,13 @@ export default function Projects() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {projects.map((project, index) => (
             <AnimatedSection key={project.name} animation="fade-up" delay={index * 150}>
-              <TiltCard className="h-full">
+              <HoverCard className="h-full">
                 <article className="group h-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
                   <div className="relative h-64 overflow-hidden border-b border-outline-variant bg-surface-dim">
-                    <img
+                    <SmartImage
                       src={project.image}
                       alt={project.name}
+                      wrapperClassName="absolute inset-0"
                       className="h-full w-full object-cover opacity-60 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
                     />
                     <div className="absolute top-4 right-4 flex items-center gap-2 rounded border border-outline-variant bg-surface/90 px-3 py-1 font-code text-xs text-primary-container backdrop-blur transition-all group-hover:bg-primary-container/10">
@@ -86,13 +88,13 @@ export default function Projects() {
                     </a>
                   </div>
                 </article>
-              </TiltCard>
+              </HoverCard>
             </AnimatedSection>
           ))}
         </div>
         {/* Link to Projects Page */}
         <Link
-          to="/portfolio"
+          to="/projects"
           className="group/link mt-5 inline-flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-6 py-3 font-code text-sm text-primary-container transition-all duration-300 hover:border-primary-container/50 hover:bg-primary-container/10 hover:shadow-[0_0_20px_rgba(0,240,255,0.15)]"
         >
           <span>View More Projects</span>

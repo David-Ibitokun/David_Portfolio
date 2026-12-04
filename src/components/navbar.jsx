@@ -21,7 +21,7 @@ function Navbar() {
       { id: 'projects', label: 'Projects', to: '/projects' },
       // { id: 'selected_projects', label: 'Selected_Projects' },
       // { id: 'testimonials', label: 'Testimonials' },
-      { id: 'references', label: 'References' },
+      // { id: 'references', label: 'References' },
       { id: 'contact', label: 'Contact' },
     ],
     []
@@ -39,7 +39,8 @@ function Navbar() {
     if (!isHome) return undefined;
 
     const updateActiveSection = () => {
-      const sectionOffset = 96;
+      const nav = desktopNavRef.current;
+      const sectionOffset = (nav?.offsetHeight ?? 96);
       let currentSection = 'home';
 
       for (const id of navLinks.map((link) => link.id)) {
@@ -91,6 +92,21 @@ function Navbar() {
   useEffect(() => {
     setActiveSection(getActiveFromHash());
   }, [location.hash, location.pathname]);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
   const isActive = (link) => {
     if (link.to) return location.pathname === link.to;
@@ -182,16 +198,22 @@ function Navbar() {
         </button>
 
         <button
+          type="button"
           className="text-on-surface md:hidden"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
         >
           {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
         </button>
       </div>
 
       {isOpen && (
-        <div className="border-t border-outline-variant/30 bg-surface/95 px-5 py-4 backdrop-blur-xl md:hidden">
+        <div
+          id="mobile-navigation"
+          className="border-t border-outline-variant/30 bg-surface/95 px-5 py-4 md:hidden"
+        >
           <div className="flex flex-col gap-4">
             <button
               type="button"

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FiArrowLeft, FiExternalLink, FiCheckCircle, FiAlertCircle, FiImage, FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
+import SmartImage from '../../components/SmartImage.jsx';
 import LeetxenderImg from '../../assets/images/leetxender.webp';
 import LeetxenderLoginImg from '../../assets/images/leetxender/leetxender-login.webp';
 import LeetxenderRegisterImg from '../../assets/images/leetxender/leetxender-register.webp';
@@ -276,11 +277,13 @@ export default function ProjectDetail() {
         <AnimatedSection animation="fade-up" className="mb-16">
           <div className="flex flex-col lg:flex-row gap-10 items-center">
             <div className="w-full lg:w-1/2">
-              <div className="group relative rounded-3xl overflow-hidden border border-outline-variant bg-surface-dim shadow-xl">
-                <img
+              <div className="group relative h-72 sm:h-80 rounded-3xl overflow-hidden border border-outline-variant bg-surface-dim shadow-xl">
+                <SmartImage
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-72 sm:h-80 object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                  eager
+                  wrapperClassName="absolute inset-0"
+                  className="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute top-4 right-4 flex items-center gap-2 rounded-full border border-outline-variant bg-surface/90 px-3.5 py-1.5 font-code text-xs text-primary-container backdrop-blur-md shadow-lg">
@@ -291,7 +294,7 @@ export default function ProjectDetail() {
             </div>
             
             <div className="w-full lg:w-1/2 flex flex-col justify-center">
-              <span className="text-xs font-code text-primary-container font-semibold uppercase tracking-wider mb-2">
+              <span className="font-code text-xs text-primary-container font-semibold uppercase tracking-wider mb-2">
                 {project.highlight}
               </span>
               <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-on-surface leading-tight">
@@ -329,13 +332,13 @@ export default function ProjectDetail() {
 
         {/* Project Gallery */}
         <AnimatedSection animation="fade-up" className="mb-16" id="project-gallery">
-          <div className="mb-6 flex items-center gap-3">
-            <FiImage className="text-primary-container" size={22} />
-            <h2 className="font-headline text-2xl font-bold text-on-surface">
-              Project Gallery
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_0.65fr]">
+          <span className="font-code text-sm text-primary-container">
+            // GALLERY
+          </span>
+          <h2 className="mt-2 font-headline text-2xl font-bold text-on-surface">
+            Project Gallery
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_0.65fr]">
             <div>
               <button
                 type="button"
@@ -343,10 +346,12 @@ export default function ProjectDetail() {
                 className="group relative block w-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low text-left"
                 aria-label={`Open ${project.title} gallery in full view`}
               >
-                <div className="aspect-[16/9] overflow-hidden bg-surface-dim">
-                  <img
+                <div className="relative aspect-[16/9] overflow-hidden bg-surface-dim">
+                  <SmartImage
                     src={project.gallery[activeImage]}
                     alt={`${project.title} screenshot ${activeImage + 1}`}
+                    eager
+                    wrapperClassName="absolute inset-0"
                     className="h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
                   />
                 </div>
@@ -360,7 +365,7 @@ export default function ProjectDetail() {
                     key={image}
                     type="button"
                     onClick={() => setActiveImage(index)}
-                    className={`aspect-[16/10] overflow-hidden rounded-lg border bg-surface-dim transition ${
+                    className={`relative aspect-[16/10] overflow-hidden rounded-lg border bg-surface-dim transition ${
                       activeImage === index
                         ? 'border-primary-container shadow-[0_0_12px_rgba(0,240,255,0.18)]'
                         : 'border-outline-variant opacity-65 hover:border-primary-container/60 hover:opacity-100'
@@ -368,10 +373,10 @@ export default function ProjectDetail() {
                     aria-label={`Show screenshot ${index + 1}`}
                     aria-pressed={activeImage === index}
                   >
-                    <img
+                    <SmartImage
                       src={image}
                       alt=""
-                      aria-hidden="true"
+                      wrapperClassName="absolute inset-0"
                       className="h-full w-full object-cover"
                     />
                   </button>
@@ -455,10 +460,13 @@ export default function ProjectDetail() {
 
         {/* Roles Section */}
         <AnimatedSection animation="fade-up" className="mb-16">
-          <h2 className="font-headline text-2xl font-bold text-on-surface mb-6 flex items-center gap-3">
+          <span className="font-code text-sm text-primary-container">
+            // ROLES
+          </span>
+          <h2 className="mt-2 font-headline text-2xl font-bold text-on-surface">
             Roles & Responsibilities
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
             {project.roles.map((role, idx) => (
               <div
                 key={idx}
@@ -475,10 +483,13 @@ export default function ProjectDetail() {
 
         {/* Contributions Section */}
         <AnimatedSection animation="fade-up" className="mb-16">
-          <h2 className="font-headline text-2xl font-bold text-on-surface mb-6 flex items-center gap-3">
+          <span className="font-code text-sm text-primary-container">
+            // CONTRIBUTIONS
+          </span>
+          <h2 className="mt-2 font-headline text-2xl font-bold text-on-surface">
             Key Contributions
           </h2>
-          <div className="space-y-4">
+          <div className="mt-6 space-y-4">
             {project.contributions.map((contribution, idx) => (
               <div
                 key={idx}
@@ -493,10 +504,13 @@ export default function ProjectDetail() {
 
         {/* Issues Resolved Section */}
         <AnimatedSection animation="fade-up" className="mb-16">
-          <h2 className="font-headline text-2xl font-bold text-on-surface mb-6 flex items-center gap-3">
+          <span className="font-code text-sm text-primary-container">
+            // ISSUES_RESOLVED
+          </span>
+          <h2 className="mt-2 font-headline text-2xl font-bold text-on-surface">
             Issues Resolved & Engineering Decisions
           </h2>
-          <div className="space-y-6">
+          <div className="mt-6 space-y-6">
             {project.issuesResolved.map((item, idx) => (
               <div
                 key={idx}
@@ -531,7 +545,13 @@ export default function ProjectDetail() {
 
         {/* Bottom CTA */}
         <AnimatedSection animation="fade-up" className="mt-20 text-center border-t border-outline-variant/50 pt-10">
-          <p className="text-on-surface-variant mb-4 text-sm sm:text-base">
+          <span className="font-code text-sm text-primary-container">
+            // NAVIGATION
+          </span>
+          <h2 className="mt-2 font-headline text-xl font-bold text-on-surface">
+            Continue Exploring
+          </h2>
+          <p className="mt-4 text-on-surface-variant mb-4 text-sm sm:text-base">
             Interested in exploring other pieces of work?
           </p>
           <Link

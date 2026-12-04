@@ -21,7 +21,7 @@ export default function AnimatedSection({
     <div
       ref={ref}
       data-visible={isVisible}
-      className={`transition-all duration-700 ease-out will-change-transform ${animations[animation] || animations['fade-up']} ${className}`}
+      className={`transition-[opacity,transform] duration-700 ease-out ${isVisible ? '' : 'will-change-transform'} ${animations[animation] || animations['fade-up']} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
