@@ -136,11 +136,10 @@ export default function ProjectsOverview() {
                     onClick={() => setViewMode('grid')}
                     aria-pressed={viewMode === 'grid'}
                     aria-label="Grid view"
-                    className={`p-2 rounded transition-all duration-200 ${
-                      viewMode === 'grid'
+                    className={`p-2 rounded transition-all duration-200 ${viewMode === 'grid'
                         ? 'bg-primary-container text-on-primary-container'
                         : 'text-on-surface-variant hover:text-on-surface'
-                    }`}
+                      }`}
                     title="Grid view"
                   >
                     <FiGrid size={18} />
@@ -150,11 +149,10 @@ export default function ProjectsOverview() {
                     onClick={() => setViewMode('list')}
                     aria-pressed={viewMode === 'list'}
                     aria-label="List view"
-                    className={`p-2 rounded transition-all duration-200 ${
-                      viewMode === 'list'
+                    className={`p-2 rounded transition-all duration-200 ${viewMode === 'list'
                         ? 'bg-primary-container text-on-primary-container'
                         : 'text-on-surface-variant hover:text-on-surface'
-                    }`}
+                      }`}
                     title="List view"
                   >
                     <FiList size={18} />
@@ -171,11 +169,10 @@ export default function ProjectsOverview() {
                   type="button"
                   aria-pressed={selectedTechs.includes(tech)}
                   onClick={() => toggleTech(tech)}
-                  className={`px-4 py-2.5 rounded-lg text-xs font-medium transition-all duration-200 ${
-                    selectedTechs.includes(tech)
+                  className={`px-4 py-2.5 rounded-lg text-xs font-medium transition-all duration-200 ${selectedTechs.includes(tech)
                       ? 'bg-primary-container text-on-primary-container'
                       : 'bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container hover:border-primary-container/50'
-                  }`}
+                    }`}
                 >
                   {tech}
                 </button>
@@ -254,11 +251,10 @@ export default function ProjectsOverview() {
                               {project.tech.map(tech => (
                                 <span
                                   key={tech}
-                                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors duration-200 ${
-                                    selectedTechs.includes(tech)
+                                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors duration-200 ${selectedTechs.includes(tech)
                                       ? 'bg-primary-container text-on-primary-container'
                                       : 'bg-surface-dim text-on-surface-variant hover:bg-surface-container'
-                                  }`}
+                                    }`}
                                 >
                                   {tech}
                                 </span>
@@ -268,27 +264,27 @@ export default function ProjectsOverview() {
 
                           {/* Link */}
                           <div className="mt-auto flex items-center justify-between pt-4">
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/link inline-flex items-center gap-2 font-code text-sm text-primary-container"
-                          >
-                            <FiExternalLink size={16} />
-                            <span className="relative">
-                              View Project
-                              <span className="absolute bottom-0 left-0 h-px w-0 bg-primary-container transition-all duration-300 group-hover/link:w-full" />
-                            </span>
-                          </a>
-                          
-                          <Link
-                            to={`/projects/${project.id}`}
-                            className="group/link inline-flex items-center gap-2 font-code text-sm text-primary-container hover:underline"
-                          >
-                            More Details
-                            <FiArrowRight size={16} className="transition-transform group-hover/link:translate-x-1" />
-                          </Link>
-                        </div>
+                            <a
+                              href={project.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group/link inline-flex items-center gap-2 font-code text-sm text-primary-container"
+                            >
+                              <FiExternalLink size={16} />
+                              <span className="relative">
+                                View Project
+                                <span className="absolute bottom-0 left-0 h-px w-0 bg-primary-container transition-all duration-300 group-hover/link:w-full" />
+                              </span>
+                            </a>
+
+                            <Link
+                              to={`/projects/${project.id}`}
+                              className="group/link inline-flex items-center gap-2 font-code text-sm text-primary-container hover:underline"
+                            >
+                              More Details
+                              <FiArrowRight size={16} className="transition-transform group-hover/link:translate-x-1" />
+                            </Link>
+                          </div>
                         </div>
                       </article>
                     </HoverCard>
@@ -337,11 +333,10 @@ export default function ProjectsOverview() {
                               {project.tech.map(tech => (
                                 <span
                                   key={tech}
-                                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors duration-200 ${
-                                    selectedTechs.includes(tech)
+                                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-colors duration-200 ${selectedTechs.includes(tech)
                                       ? 'bg-primary-container text-on-primary-container'
                                       : 'bg-surface-dim text-on-surface-variant hover:bg-surface-container'
-                                  }`}
+                                    }`}
                                 >
                                   {tech}
                                 </span>

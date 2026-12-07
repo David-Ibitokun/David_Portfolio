@@ -9,6 +9,7 @@ import SmartImage from '../components/SmartImage.jsx';
 export default function Projects() {
   const projects = [
     {
+      id: 4,
       name: 'NextStep Navigator',
       description:
         'A full-stack AI-powered career guidance platform for career discovery, personalized recommendations, skills roadmaps, and learning resources.',
@@ -17,6 +18,7 @@ export default function Projects() {
       tags: ['React', 'Django REST Framework', 'Google Gemini API'],
     },
     {
+      id : 3,
       name: 'AI Crop-Climate Prediction and Evaluation',
       description:
         'A deep learning-based application for predicting and evaluating crop yields based on Nigeria 6 geographical region and climate data.',
@@ -26,7 +28,7 @@ export default function Projects() {
     },
   ];
 
-  return (
+return (
     <section id="projects" className="px-5 py-24 md:px-6">
       <div className="mx-auto max-w-[1200px]">
         <AnimatedSection animation="fade-up" className="mb-8">
@@ -39,10 +41,15 @@ export default function Projects() {
         </AnimatedSection>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {projects.map((project, index) => (
-            <AnimatedSection key={project.name} animation="fade-up" delay={index * 150}>
+            <AnimatedSection
+              key={project.name}
+              animation="fade-up"
+              delay={index * 150}
+              className="h-full"
+            >
               <HoverCard className="h-full">
-                <article className="group h-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
-                  <div className="relative h-64 overflow-hidden border-b border-outline-variant bg-surface-dim">
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
+                  <div className="relative h-64 shrink-0 overflow-hidden border-b border-outline-variant bg-surface-dim">
                     <SmartImage
                       src={project.image}
                       alt={project.name}
@@ -55,7 +62,7 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <div className="p-6">
+                  <div className="flex flex-1 flex-col p-6">
                     <div className="mb-4 flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <span
@@ -70,22 +77,37 @@ export default function Projects() {
                     <h3 className="font-headline text-2xl text-on-surface transition-colors group-hover:text-primary-container">
                       {project.name}
                     </h3>
-                    <p className="mt-2 text-base text-on-surface-variant">
+
+                    <p className="mt-2 mb-6 text-base text-on-surface-variant">
                       {project.description}
                     </p>
 
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group/link mt-6 inline-flex items-center gap-1 font-code text-sm text-primary-container"
-                    >
-                      <FiCode size={18} />
-                      <span className="relative">
-                        View Project
-                        <span className="absolute bottom-0 left-0 h-px w-0 bg-primary-container transition-all duration-300 group-hover/link:w-full" />
-                      </span>
-                    </a>
+                    <div className="mt-auto flex items-center justify-between pt-4">
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group/link inline-flex items-center gap-1 font-code text-sm text-primary-container"
+                      >
+                        <FiCode size={18} />
+                        <span className="relative">
+                          View Project
+                          <span className="absolute bottom-0 left-0 h-px w-0 bg-primary-container transition-all duration-300 group-hover/link:w-full" />
+                        </span>
+                      </a>
+                      <a
+                        href={`/projects/${project.id}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group/link inline-flex items-center gap-1 font-code text-sm text-primary-container"
+                      >
+                        More Details
+                        <FiArrowRight
+                          size={16}
+                          className="transition-transform group-hover/link:translate-x-1"
+                        />
+                      </a>
+                    </div>
                   </div>
                 </article>
               </HoverCard>
@@ -98,7 +120,10 @@ export default function Projects() {
           className="group/link mt-5 inline-flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-6 py-3 font-code text-sm text-primary-container transition-all duration-300 hover:border-primary-container/50 hover:bg-primary-container/10 hover:shadow-[0_0_20px_rgba(0,240,255,0.15)]"
         >
           <span>View More Projects</span>
-          <FiArrowRight size={18} className="transition-transform duration-300 group-hover/link:translate-x-1" />
+          <FiArrowRight
+            size={18}
+            className="transition-transform duration-300 group-hover/link:translate-x-1"
+          />
         </Link>
       </div>
     </section>
