@@ -6,12 +6,26 @@ import SmmleetImg from '../../assets/images/smmleet.webp';
 import TcnMlpImg from '../../assets/images/TCN_MLP_Preview.webp';
 import NextStepImg from '../../assets/images/NextStep/NextStep-Home.webp';
 import FanHubImg from '../../assets/images/FanHub/FanHubPlus-Home.webp';
+import RouteXImg from '../../assets/images/RouteX/RouteX-Home.webp';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
 import HoverCard from '../../effects/HoverCard.jsx';
 import SmartImage from '../../components/SmartImage.jsx';
 
 export default function ProjectsOverview() {
   const projects = [
+    {
+      id: 6,
+      title: 'RouteX',
+      image: RouteXImg,
+      keyPoints: [
+        'Built hazard reporting with map selection, AI assistance, and radius filtering',
+        'Created role-based Citizen and Moderator dashboards with advanced filtering and pagination',
+        'Migrated backend to PostgreSQL with Cloudinary media handling, deployed on Vercel and Heroku'
+      ],
+      tech: ['React', 'React Native / Expo', 'Django', 'PostgreSQL', 'Cloudinary'],
+      link: 'https://team-next-gen-route-x.vercel.app/',
+      highlight: 'Full-stack & mobile hazard reporting and route navigation platform'
+    },
     {
       id: 5,
       title: 'Fan Hub Plus',

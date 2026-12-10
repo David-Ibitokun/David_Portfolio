@@ -1,0 +1,82 @@
+{
+  "id": "6",
+  "title": "RouteX",
+  "image": "RouteX/RouteX-Home.webp",
+  "gallery": [
+    "RouteX/RouteX-Home.webp",
+    "RouteX/RouteX-Map.webp",
+    "RouteX/RouteX-Mobile-Report.webp",
+    "RouteX/RouteX-Mobile-Map.webp",
+    "RouteX/RouteX-Mobile-Hazard.webp",
+    "RouteX/RouteX-Dashboard.webp",
+    "RouteX/RouteX-Report.webp"
+  ],
+  "link": "https://team-next-gen-route-x.vercel.app/",
+  "highlight": "Full-stack & mobile hazard reporting and route navigation platform",
+  "tech": [
+    "React",
+    "React Native / Expo",
+    "Django / Python",
+    "PostgreSQL",
+    "Cloudinary",
+    "Vercel",
+    "Heroku"
+  ],
+  "overview": "A cross-platform web and mobile hazard reporting and navigation application. It enables citizens to report hazards with map selection and AI assistance, filter incidents by radius, and manage reports through role-based Citizen and Moderator dashboards backed by a PostgreSQL API.",
+  "roles": [
+    "Full-Stack Developer — Built and maintained web, mobile, and backend features for hazard reporting, moderation, and user management",
+    "Frontend & Mobile Developer — Developed React and Expo/React Native interfaces for dashboards, map selection, forms, and role-based navigation",
+    "Backend & Database Developer — Implemented authentication, PostgreSQL migration, indexing, sequence self-healing, and Cloudinary media handling",
+    "DevOps Contributor — Configured Vercel SPA rewrites, Heroku deployment, and Expo EAS mobile builds"
+  ],
+  "contributions": [
+    "Implemented authentication context, API client, password reset flow, and user account deletion",
+    "Built hazard reporting with map selection, AI assistance, location validation, and radius filtering",
+    "Enhanced Citizen, Moderator, and Dashboard views with advanced filtering, pagination, and improved image viewing",
+    "Added role-based dashboard navigation, custom mobile alerts, and map shortcuts in the mobile app",
+    "Migrated to PostgreSQL with Abeokuta hazard seeding and added database indexes for accounts, hazards, and moderation",
+    "Configured Cloudinary media storage, image optimization, and media storage fallbacks",
+    "Added SEO assets (sitemap.xml, robots.txt) and updated landing page sections and styling",
+    "Configured Expo EAS builds, Heroku deployment (Procfile, tracebacks), and Vercel SPA routing"
+  ],
+  "issuesResolved": [
+    {
+      "issue": "Cross-origin authentication and CSRF failures between Vercel frontend and backend",
+      "resolution": "Configured SameSite=None and Secure cookie settings, persisted session IDs, and added CSRF support/exemptions for account and moderation actions"
+    },
+    {
+      "issue": "PostgreSQL primary key sequence desynchronization during report and moderation creation",
+      "resolution": "Implemented automatic PostgreSQL sequence syncing and self-healing report/moderation creation with explicit error messaging"
+    },
+    {
+      "issue": "Direct route navigation returning 404s on Vercel",
+      "resolution": "Added SPA rewrite rules in Vercel configuration for client-side routing"
+    },
+    {
+      "issue": "Pagination limits and desktop layout interference",
+      "resolution": "Increased allowed page_size up to 500, synced totalCount, and protected desktop layout from extension rules"
+    },
+    {
+      "issue": "Poor UI contrast on dark backgrounds and unready header controls",
+      "resolution": "Corrected the 'report' color contrast and removed the unready notification button from the header"
+    }
+  ],
+  "areasImpacted": [
+    {
+      "area": "Hazards & Moderation",
+      "impact": "Hazard reporting, map selection, AI assistance, radius filtering, pagination, and moderator workflows."
+    },
+    {
+      "area": "Authentication & Security",
+      "impact": "Cross-origin cookies, CSRF handling, session persistence, password reset, and account deletion."
+    },
+    {
+      "area": "Database & Media",
+      "impact": "PostgreSQL migration, seeding, performance indexing, sequence self-healing, and Cloudinary storage."
+    },
+    {
+      "area": "Deployment & Cross-Platform UI",
+      "impact": "Vercel, Heroku, and Expo EAS configurations alongside React web and React Native mobile interfaces."
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 export default function SmartImage({
   src,
   alt = '',
-  wrapperClassName = '',
+  wrapperClassName = 'relative',
   className = '',
   eager = false,
   ...imgProps
@@ -34,7 +34,7 @@ export default function SmartImage({
   };
 
   return (
-    <span className={`relative block overflow-hidden ${wrapperClassName}`}>
+    <span className={`block overflow-hidden ${wrapperClassName}`}>
       <img
         ref={imgRef}
         src={src}

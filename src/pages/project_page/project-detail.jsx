@@ -8,9 +8,10 @@ import smmleetProject from '../../assets/images/smmleet/project.json';
 import tcnMlpProject from '../../assets/images/tcn-mlp/project.json';
 import nextStepProject from '../../assets/images/NextStep/project.json';
 import fanHubProject from '../../assets/images/FanHub/project.json';
+import routeXProject from '../../assets/images/RouteX/project.json';
 
 const imageAssets = import.meta.glob(
-  '../../assets/images/{leetxender,smmleet,tcn-mlp,NextStep,FanHub}/**/*.webp',
+  '../../assets/images/{leetxender,smmleet,tcn-mlp,NextStep,FanHub,RouteX}/**/*.webp',
   {
     eager: true,
     import: 'default'
@@ -22,7 +23,8 @@ const projectData = [
   smmleetProject,
   tcnMlpProject,
   nextStepProject,
-  fanHubProject
+  fanHubProject,
+  routeXProject
 ].reduce((projects, project) => {
   const resolveImage = (imagePath) =>
     imageAssets[`../../assets/images/${imagePath}`];
@@ -39,6 +41,7 @@ export default function ProjectDetail() {
   const { id } = useParams();
   const project = projectData[id];
   const [activeImage, setActiveImage] = useState(0);
+  const [isPortraitActiveImage, setIsPortraitActiveImage] = useState(false);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [showAllContributions, setShowAllContributions] = useState(false);
   const [showAllIssues, setShowAllIssues] = useState(false);
@@ -51,6 +54,24 @@ export default function ProjectDetail() {
     setShowAllContributions(false);
     setShowAllIssues(false);
   }, [id]);
+
+  useEffect(() => {
+    const src = projectData[id]?.gallery[activeImage];
+    if (!src) return undefined;
+
+    const image = new Image();
+    let isCancelled = false;
+    image.onload = () => {
+      if (!isCancelled) {
+        setIsPortraitActiveImage(image.naturalHeight > image.naturalWidth);
+      }
+    };
+    image.src = src;
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [activeImage, id]);
 
   useEffect(() => {
     const carousel = thumbnailCarouselRef.current;
@@ -207,13 +228,19 @@ export default function ProjectDetail() {
                 className="group relative block w-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low text-left"
                 aria-label={`Open ${project.title} gallery in full view`}
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-surface-dim">
+                <div
+                  className={`relative overflow-hidden bg-surface-dim ${
+                    isPortraitActiveImage
+                      ? 'mx-auto h-[75vh] w-full max-h-[700px] max-w-[450px]'
+                      : 'aspect-[16/9]'
+                  }`}
+                >
                   <SmartImage
                     src={project.gallery[activeImage]}
                     alt={`${project.title} screenshot ${activeImage + 1}`}
                     eager
                     wrapperClassName="absolute inset-0"
-                    className="h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
+                    className={`h-full w-full ${isPortraitActiveImage ? 'object-contain' : 'object-cover group-hover:scale-105'} opacity-85 transition duration-700 group-hover:opacity-100`}
                   />
                 </div>
                 <span className="absolute bottom-4 right-4 rounded-lg border border-outline-variant bg-surface/90 px-3 py-2 font-code text-xs text-primary-container backdrop-blur">
@@ -252,7 +279,7 @@ export default function ProjectDetail() {
                         src={image}
                         alt=""
                         wrapperClassName="absolute inset-0"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain"
                       />
                     </button>
                   ))}
