@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -32,6 +32,15 @@ export default function Footer() {
             aria-label="LinkedIn"
           >
             <FaLinkedinIn size={24} />
+          </a>
+          <a
+            href="https://wa.me/2349019979189"
+            target="_blank"
+            rel="noreferrer"
+            className="text-on-surface-variant transition-all duration-300 hover:scale-110 hover:text-primary-container hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]"
+            aria-label="WhatsApp"
+          >
+            <FaWhatsapp size={24} />
           </a>
         </div>
       </div>

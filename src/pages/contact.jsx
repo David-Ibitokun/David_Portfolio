@@ -17,7 +17,7 @@ function getSwalTheme() {
 export default function Contact() {
   const form = useRef();
   const [isSending, setIsSending] = useState(false);
-  const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+  const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '2349019979189').replace(/\D/g, '');
   const hasWhatsApp = !!whatsappNumber;
   const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
