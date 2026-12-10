@@ -5,12 +5,26 @@ import LeetxenderImg from '../../assets/images/leetxender.webp';
 import SmmleetImg from '../../assets/images/smmleet.webp';
 import TcnMlpImg from '../../assets/images/TCN_MLP_Preview.webp';
 import NextStepImg from '../../assets/images/NextStep/NextStep-Home.webp';
+import FanHubImg from '../../assets/images/FanHub/FanHubPlus-Home.webp';
 import AnimatedSection from '../../effects/AnimatedSection.jsx';
 import HoverCard from '../../effects/HoverCard.jsx';
 import SmartImage from '../../components/SmartImage.jsx';
 
 export default function ProjectsOverview() {
   const projects = [
+    {
+      id: 5,
+      title: 'Fan Hub Plus',
+      image: FanHubImg,
+      keyPoints: [
+        'Built moderated character archives and role-based admin tooling',
+        'Added a Gemini-powered lore assistant with persistent chatbot history',
+        'Developed authentication, merchandise tracking, and upcoming releases'
+      ],
+      tech: ['React', 'Django REST Framework', 'MySQL', 'Google Gemini API'],
+      link: 'https://fanhubplus-rho.vercel.app/',
+      highlight: 'Full-stack fandom archive & AI lore platform — built for the TechWiz7 competition'
+    },
     {
       id: 1,
       title: 'LeetXender Platform',
@@ -194,18 +208,23 @@ export default function ProjectsOverview() {
             <div
               className={
                 viewMode === 'grid'
-                  ? 'grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2'
-                  : 'space-y-6'
+                  ? 'grid auto-rows-fr grid-cols-1 gap-8 md:grid-cols-2'
+                  : 'grid auto-rows-fr grid-cols-1 gap-6'
               }
             >
               {filteredProjects.map((project) => (
-                <AnimatedSection key={project.id} animation="fade-left">
+                <AnimatedSection key={project.id} animation="fade-left" className="h-full">
                   {viewMode === 'grid' ? (
                     // Grid View Card
-                    <HoverCard>
-                      <article className="group h-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col">
+                    <HoverCard className="h-full">
+                      <article className="group relative h-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] flex flex-col">
+                        <Link
+                          to={`/projects/${project.id}`}
+                          aria-label={`More details about ${project.title}`}
+                          className="absolute inset-0 z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline-offset-[-4px]"
+                        />
                         {/* Image Preview */}
-                        <div className="relative h-60 overflow-hidden border-b border-outline-variant bg-surface-dim">
+                        <div className="relative h-60 shrink-0 overflow-hidden border-b border-outline-variant bg-surface-dim">
                           <SmartImage
                             src={project.image}
                             alt={project.title}
@@ -263,7 +282,7 @@ export default function ProjectsOverview() {
                           </div>
 
                           {/* Link */}
-                          <div className="mt-auto flex items-center justify-between pt-4">
+                          <div className="relative z-20 mt-auto flex items-center justify-between pt-4">
                             <a
                               href={project.link}
                               target="_blank"
@@ -290,8 +309,13 @@ export default function ProjectsOverview() {
                     </HoverCard>
                   ) : (
                     // List View Card
-                    <article className="group overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
-                      <div className="flex flex-col md:flex-row">
+                    <article className="group relative h-full overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
+                      <Link
+                        to={`/projects/${project.id}`}
+                        aria-label={`More details about ${project.title}`}
+                        className="absolute inset-0 z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline-offset-[-4px]"
+                      />
+                      <div className="flex h-full flex-col md:flex-row">
                         {/* Image Preview */}
                         <div className="relative w-full md:w-64 h-48 md:h-auto overflow-hidden border-b md:border-b-0 md:border-r border-outline-variant bg-surface-dim flex-shrink-0">
                           <SmartImage
@@ -344,7 +368,7 @@ export default function ProjectsOverview() {
                             </div>
 
                             {/* Links */}
-                            <div className="flex items-center gap-6">
+                            <div className="relative z-20 flex items-center gap-6">
                               <a
                                 href={project.link}
                                 target="_blank"

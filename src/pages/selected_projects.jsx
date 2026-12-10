@@ -1,4 +1,5 @@
 import NextStepPreview from '../assets/images/NextStep/NextStep-Home.webp';
+import FanHubPreview from '../assets/images/FanHub/FanHubPlus-Home.webp';
 import TcnMlpPreview from '../assets/images/TCN_MLP_Preview.webp';
 import { FiCode, FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
@@ -48,7 +49,12 @@ return (
               className="h-full"
             >
               <HoverCard className="h-full">
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low transition-all duration-300 hover:border-primary-container/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
+                  <Link
+                    to={`/projects/${project.id}`}
+                    aria-label={`More details about ${project.name}`}
+                    className="absolute inset-0 z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-container focus-visible:outline-offset-[-4px]"
+                  />
                   <div className="relative h-64 shrink-0 overflow-hidden border-b border-outline-variant bg-surface-dim">
                     <SmartImage
                       src={project.image}
@@ -82,7 +88,7 @@ return (
                       {project.description}
                     </p>
 
-                    <div className="mt-auto flex items-center justify-between pt-4">
+                    <div className="relative z-20 mt-auto flex items-center justify-between pt-4">
                       <a
                         href={project.url}
                         target="_blank"
@@ -95,8 +101,8 @@ return (
                           <span className="absolute bottom-0 left-0 h-px w-0 bg-primary-container transition-all duration-300 group-hover/link:w-full" />
                         </span>
                       </a>
-                      <a
-                        href={`/projects/${project.id}`}
+                      <Link
+                        to={`/projects/${project.id}`}
                         target="_blank"
                         rel="noreferrer"
                         className="group/link inline-flex items-center gap-1 font-code text-sm text-primary-container"
@@ -106,7 +112,7 @@ return (
                           size={16}
                           className="transition-transform group-hover/link:translate-x-1"
                         />
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </article>

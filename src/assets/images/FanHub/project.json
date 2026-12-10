@@ -1,0 +1,75 @@
+{
+  "id": "5",
+  "title": "Fan Hub Plus",
+  "image": "FanHub/FanHubPlus-Home.webp",
+  "gallery": [
+    "FanHub/FanHubPlus-Home.webp",
+    "FanHub/FanHubPlus-Archive.webp",
+    "FanHub/FanHubPlus-Admin.webp",
+    "FanHub/FanHubPlus-Multimedia.webp"
+  ],
+  "link": "https://fanhubplus-rho.vercel.app/",
+  "highlight": "Full-stack Neo-Brutalist fandom archive & AI lore platform — built for the TechWiz7 competition",
+  "tech": [
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "Django",
+    "Django REST Framework",
+    "MySQL",
+    "Google Gemini API"
+  ],
+  "overview": "A full-stack Neo-Brutalist fandom discovery and archival platform spanning eight pop-culture universes. It pairs a React and Tailwind CSS frontend with a Django REST API to support moderated character and lore archives, upcoming merchandise tracking, an AI-powered lore assistant (FandomBot), user dashboards, and role-based admin moderation. Built for the TechWiz7 competition.",
+  "roles": [
+    "Full-Stack Developer — Built and refined core user-facing features and the Django REST API powering them",
+    "Frontend Developer — Enhanced authentication UI, character modals, admin editing interfaces, merchandise views, and layout styling",
+    "Backend and API Developer — Implemented moderation workflows, role-based access control, pagination, Gemini chatbot history, and password reset email configuration",
+    "DevOps & Setup Contributor — Configured MySQL, Python dependencies, environment templates, and local run scripts"
+  ],
+  "contributions": [
+    "Built the character submission moderation workflow and loaded approved profiles into the home archive",
+    "Restricted the admin dashboard to users with role === 'ADMIN' and added pagination for scalable management",
+    "Added Gemini-backed chatbot history support and resolved AI response handling issues",
+    "Enhanced character fetching and filtering with case-insensitive search and improved error handling",
+    "Upgraded Login and Register components, corrected the authentication flow, and added email configuration for password resets",
+    "Enhanced feedback capture and admin visibility, and refined the admin modal interface for easier editing",
+    "Added upcoming releases, enhanced merchandise features, and built the About Us page",
+    "Configured MySQL support, Pillow, requirements.txt, .env.example, and a local application run script"
+  ],
+  "issuesResolved": [
+    {
+      "issue": "AI responses and chatbot context needed persistence and reliability fixes",
+      "resolution": "Added Gemini-backed chatbot history support and fixed AI response handling"
+    },
+    {
+      "issue": "Admin dashboard lacked role enforcement and pagination for growing datasets",
+      "resolution": "Restricted admin access to role === 'ADMIN', added pagination, and improved the admin edit modal"
+    },
+    {
+      "issue": "Authentication and password reset flows had reliability gaps",
+      "resolution": "Corrected the auth flow, enhanced Login/Register UI, and added email settings and tests for password reset"
+    },
+    {
+      "issue": "Character filtering and modal metadata could break or show empty fields",
+      "resolution": "Added case-insensitive filtering with error handling, corrected profile data, and hid empty lore metadata"
+    }
+  ],
+  "areasImpacted": [
+    {
+      "area": "Admin dashboard & moderation",
+      "impact": "Role-based access control, pagination, character submission moderation workflow, feedback visibility, and modal editing."
+    },
+    {
+      "area": "Authentication & user experience",
+      "impact": "Auth flow fixes, Login/Register UI upgrades, password reset email config, About Us page, and layout refactoring."
+    },
+    {
+      "area": "Content archive & AI assistant",
+      "impact": "Case-insensitive character filtering, approved profile loading, Gemini chatbot history, AI response fixes, and merchandise/upcoming releases."
+    },
+    {
+      "area": "Configuration & documentation",
+      "impact": "MySQL and Pillow setup, .env.example, local run script, sitemap.xml, and project documentation."
+    }
+  ]
+}

@@ -140,14 +140,14 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="glass-panel absolute -bottom-6 -left-6 z-20 flex flex-col gap-1 rounded-lg border border-outline-variant p-4 shadow-xl transition-transform duration-300 hover:scale-105">
+              {/* <div className="glass-panel absolute -bottom-6 -left-6 z-20 flex flex-col gap-1 rounded-lg border border-outline-variant p-4 shadow-xl transition-transform duration-300 hover:scale-105">
                 <span className="font-code text-xs text-on-surface-variant">
                   QUERY_RESULT
                 </span>
                 <span className="font-headline text-xl text-primary-container">
                   10+ Projects
                 </span>
-              </div>
+              </div> */}
             </HoverCard>
           </FloatingElement>
         </div>

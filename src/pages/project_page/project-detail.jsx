@@ -7,9 +7,10 @@ import leetxenderProject from '../../assets/images/leetxender/project.json';
 import smmleetProject from '../../assets/images/smmleet/project.json';
 import tcnMlpProject from '../../assets/images/tcn-mlp/project.json';
 import nextStepProject from '../../assets/images/NextStep/project.json';
+import fanHubProject from '../../assets/images/FanHub/project.json';
 
 const imageAssets = import.meta.glob(
-  '../../assets/images/{leetxender,smmleet,tcn-mlp,NextStep}/**/*.webp',
+  '../../assets/images/{leetxender,smmleet,tcn-mlp,NextStep,FanHub}/**/*.webp',
   {
     eager: true,
     import: 'default'
@@ -20,7 +21,8 @@ const projectData = [
   leetxenderProject,
   smmleetProject,
   tcnMlpProject,
-  nextStepProject
+  nextStepProject,
+  fanHubProject
 ].reduce((projects, project) => {
   const resolveImage = (imagePath) =>
     imageAssets[`../../assets/images/${imagePath}`];
@@ -197,7 +199,7 @@ export default function ProjectDetail() {
           <h2 className="mt-2 font-headline text-2xl font-bold text-on-surface">
             Project Gallery
           </h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="mt-6 grid grid-cols-1 gap-6">
             <div>
               <button
                 type="button"
@@ -269,16 +271,13 @@ export default function ProjectDetail() {
                 {project.title} / screenshot {activeImage + 1} of {project.gallery.length}
               </p>
             </div>
-            <div className="rounded-2xl border border-outline-variant bg-surface-container-low p-6">
+            {/* <div className="rounded-2xl border border-outline-variant bg-surface-container-low p-6">
               <p className="font-code text-xs uppercase tracking-wider text-primary-container">
                 Project snapshot
               </p>
               <h3 className="mt-3 font-headline text-xl font-bold text-on-surface">
                 {project.highlight}
               </h3>
-              <p className="mt-4 text-sm leading-relaxed text-on-surface-variant">
-                {project.overview}
-              </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {project.tech.map((tech) => (
                   <span
@@ -289,7 +288,7 @@ export default function ProjectDetail() {
                   </span>
                 ))}
               </div>
-            </div>
+            </div> */}
           </div>
         </AnimatedSection>
 
