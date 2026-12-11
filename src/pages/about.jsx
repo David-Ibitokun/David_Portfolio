@@ -13,7 +13,7 @@ export default function About() {
     learning: ['System design','Data Science'],
     tools: ['VS Code', 'Postman', 'GitHub'],
     soft_skills: ['Problem solving', 'Team collaboration'],
-    status: 'Open to opportunities',
+    status: 'Open to work',
     availability: 'Internships & collaborations',
     github: 'github.com/David-Ibitokun',
   };

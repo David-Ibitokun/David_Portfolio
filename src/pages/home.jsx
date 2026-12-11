@@ -70,7 +70,7 @@ export default function Home() {
               <span className="block font-code text-[10px] uppercase tracking-wider text-primary-container">
                 Status
               </span>
-              <span className="mt-1 block text-on-surface-variant">Open to opportunities</span>
+              <span className="mt-1 block text-on-surface-variant">Open to work</span>
             </div>
           </div>
 

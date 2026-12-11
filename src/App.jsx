@@ -39,7 +39,7 @@ function ScrollToHash() {
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-background text-on-surface grid-pattern">
+      <div className="min-h-screen overflow-x-clip bg-background text-on-surface grid-pattern">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:bg-primary-container focus:text-on-primary focus:rounded focus:font-medium">
           Skip to main content
         </a>
