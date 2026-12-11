@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
 import { useTheme } from '../hooks/useTheme.js';
+import BrandLogo from './BrandLogo.jsx';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -139,9 +140,10 @@ function Navbar() {
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-6">
         <Link
           to="/"
-          className="font-headline text-xl font-bold tracking-tighter text-on-surface"
+          aria-label="David Ibitokun - home"
+          className="text-on-surface transition-colors hover:text-primary-container"
         >
-          David
+          <BrandLogo className="h-8 w-[46px]" />
         </Link>
 
         <div ref={desktopNavRef} className="relative hidden items-center gap-8 md:flex">

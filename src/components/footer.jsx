@@ -1,4 +1,5 @@
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
+import BrandLogo from './BrandLogo.jsx';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -6,8 +7,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-outline-variant/30 bg-surface px-5 py-8 md:px-6">
       <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 md:flex-row">
-        <div className="font-headline text-lg font-bold tracking-tighter text-on-surface">
-          DAVID
+        <div className="text-on-surface">
+          <BrandLogo className="h-9 w-[52px]" />
         </div>
 
         <p className="text-sm text-on-surface-variant">
