@@ -19,7 +19,7 @@ export default function Footer() {
           <a
             href="https://github.com/David-Ibitokun"
             target="_blank"
-            rel="noreferrer"
+            rel="me noreferrer noopener"
             className="text-on-surface-variant transition-all duration-300 hover:scale-110 hover:text-primary-container hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]"
             aria-label="GitHub"
           >
@@ -28,7 +28,7 @@ export default function Footer() {
           <a
             href="https://www.linkedin.com/in/david-ibitokun-58299226a/"
             target="_blank"
-            rel="noreferrer"
+            rel="me noreferrer noopener"
             className="text-on-surface-variant transition-all duration-300 hover:scale-110 hover:text-primary-container hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]"
             aria-label="LinkedIn"
           >

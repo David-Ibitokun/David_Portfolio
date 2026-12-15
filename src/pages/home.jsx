@@ -36,10 +36,10 @@ export default function Home() {
           </div>
 
           <h1 className="font-headline text-5xl leading-[0.9] tracking-tighter text-on-surface md:text-7xl lg:text-[80px]">
-            <TextScramble text="Ibitokun" />
+            <TextScramble text="David" />
             <br />
             <span className="text-on-surface-variant">
-              <TextScramble text="David" delay={400} />
+              <TextScramble text="Ibitokun" delay={400} />
             </span>
           </h1>
 
